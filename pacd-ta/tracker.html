@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tracker Tugas Akhir PACD — Juyus Muhammad Adinulhaq</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --primary-hover: #1e40af;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --purple: #6d28d9;
+      --purple-soft: #ede9fe;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+      --radius-sm: 8px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-subtle: #94a3b8;
+      --border: #263244;
+      --primary: #3b82f6;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --primary-hover: #60a5fa;
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.16);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.16);
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+
+    /* Header */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .badge-primary { background: var(--primary-soft); color: var(--primary); }
+    .badge-success { background: var(--success-soft); color: var(--success); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+    .badge-neutral { background: var(--surface-alt); color: var(--text-muted); border: 1px solid var(--border); }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      line-height: 1.3;
+    }
+
+    .subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .identity-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-size: 13px;
+      color: var(--text-muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .identity-grid strong { color: var(--text); }
+
+    /* Progress Ring */
+    .ring-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 150px;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 118px;
+      height: 118px;
+    }
+
+    .ring-wrap svg {
+      transform: rotate(-90deg);
+      width: 118px;
+      height: 118px;
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: var(--border);
+      stroke-width: 10;
+    }
+
+    .ring-fg {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 10;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.35s ease, stroke 0.35s ease;
+    }
+
+    .ring-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-pct {
+      font-size: 23px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .ring-sub {
+      font-size: 11px;
+      color: var(--text-subtle);
+      margin-top: 2px;
+    }
+
+    /* Stats Row */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-subtle);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .stat-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .c-success { color: var(--success); }
+    .c-warning { color: var(--warning); }
+    .c-primary { color: var(--primary); }
+
+    /* Toolbar */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); color: #ffffff; }
+
+    .btn-danger:hover { border-color: var(--danger); color: var(--danger); }
+
+    .search-input {
+      flex: 1 1 240px;
+      max-width: 380px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+
+    .phase-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .chip.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+
+    /* Phase Sections */
+    .phase-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .phase-header {
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .phase-card.collapsed .phase-header { border-bottom: none; }
+    .phase-card.collapsed .phase-body { display: none; }
+
+    .phase-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .phase-title {
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chevron {
+      display: inline-block;
+      transition: transform 0.2s ease;
+      font-size: 12px;
+      color: var(--text-subtle);
+    }
+    .phase-card.collapsed .chevron { transform: rotate(-90deg); }
+
+    .phase-desc {
+      font-size: 12.5px;
+      color: var(--text-subtle);
+    }
+
+    .phase-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 190px;
+      justify-content: flex-end;
+    }
+
+    .mini-bar {
+      width: 90px;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .mini-bar-fill.done { background: var(--success); }
+
+    .phase-count {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      min-width: 44px;
+      text-align: right;
+    }
+
+    /* Task Items */
+    .task-list {
+      list-style: none;
+      margin: 0;
+      padding: 6px 12px 12px;
+    }
+
+    .task-item {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px;
+      align-items: start;
+      padding: 12px 10px;
+      border-radius: var(--radius-sm);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s ease;
+    }
+    .task-item:last-child { border-bottom: none; }
+    .task-item:hover { background: var(--surface-alt); }
+
+    .task-checkbox {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--success);
+      cursor: pointer;
+    }
+
+    .task-content {
+      min-width: 0;
+    }
+
+    .task-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .task-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .task-title {
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .task-item.is-done .task-title {
+      text-decoration: line-through;
+      color: var(--text-subtle);
+    }
+
+    .task-detail {
+      font-size: 12.8px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .task-detail code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+
+    .note-btn {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-subtle);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .note-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .note-btn.has-note { background: var(--warning-soft); border-color: transparent; color: var(--warning); }
+
+    .task-note-box {
+      grid-column: 2 / 4;
+      margin-top: 6px;
+    }
+
+    .task-note-input {
+      width: 100%;
+      min-height: 58px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.8px;
+      resize: vertical;
+    }
+
+    .note-preview {
+      margin-top: 5px;
+      padding: 6px 10px;
+      border-left: 3px solid var(--warning);
+      background: var(--warning-soft);
+      border-radius: 0 6px 6px 0;
+      font-size: 12.5px;
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-subtle);
+      margin-bottom: 18px;
+    }
+
+    /* Reference Tabs */
+    .ref-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-top: 24px;
+      overflow: hidden;
+    }
+
+    .ref-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+      padding: 8px 12px 0;
+      gap: 6px;
+    }
+
+    .ref-tab {
+      border: 1px solid transparent;
+      border-bottom: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 8px 8px 0 0;
+      cursor: pointer;
+    }
+    .ref-tab.active {
+      background: var(--surface);
+      color: var(--primary);
+      border-color: var(--border);
+      position: relative;
+      top: 1px;
+    }
+
+    .ref-body {
+      padding: 18px 20px;
+    }
+
+    .ref-pane { display: none; }
+    .ref-pane.active { display: block; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text-muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 230px 1fr 48px;
+      gap: 12px;
+      align-items: center;
+      margin: 7px 0;
+      font-size: 13px;
+    }
+    .bar-track {
+      height: 11px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-val {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--primary);
+    }
+    .bar-val.secondary { background: #0ea5e9; }
+    .bar-val.danger { background: #ef4444; }
+    .bar-val.success { background: var(--success); }
+
+    .timeline {
+      display: flex;
+      width: 100%;
+      height: 36px;
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 10px 0 14px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .tl-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .footer-note {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-subtle);
+    }
+
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .bar-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div>
+        <div class="hero-top-row">
+          <span class="badge badge-primary">Tugas Akhir PACD</span>
+          <span class="badge badge-purple">Kasus A — Penghitungan &amp; Pengukuran Objek</span>
+          <span class="badge badge-neutral" id="storageStatus">Tersimpan Otomatis (Browser)</span>
+        </div>
+        <h1>Penghitungan dan Analisis Ukuran Koin pada Citra Digital</h1>
+        <p class="subtitle">
+          Perbandingan Otsu global, threshold adaptif lokal, adaptif + penyaringan bentuk, dan adaptif dual-polaritas + penyaringan bentuk pada dataset Roboflow <em>Coins Counting</em> v1 (145 citra, 1.731 koin).
+        </p>
+        <div class="identity-grid">
+          <div><strong>Mahasiswa:</strong> Juyus Muhammad Adinulhaq</div>
+          <div><strong>NIM:</strong> 25/572923/PPA/07202</div>
+          <div><strong>Acuan Kode:</strong> koin_counting_ramping.ipynb</div>
+          <div><strong>Luaran Utama:</strong> Video 8–12 Menit &amp; PDF 6–12 Hal.</div>
+        </div>
+      </div>
+
+      <div class="ring-box">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="50"></circle>
+            <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+          </svg>
+          <div class="ring-label">
+            <div class="ring-pct" id="overallPct">0%</div>
+            <div class="ring-sub" id="overallRatio">0 / 55</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Stats -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Sudah Selesai</div>
+        <div class="stat-value c-success" id="statDone">0</div>
+        <div class="stat-note">Tercentang saat ini</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Belum Selesai</div>
+        <div class="stat-value c-warning" id="statTodo">0</div>
+        <div class="stat-note">Tugas tersisa</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Fase Tuntas</div>
+        <div class="stat-value c-primary" id="statPhases">0 / 7</div>
+        <div class="stat-note">Seluruh item fase 100%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Fokus Bobot Terbesar</div>
+        <div class="stat-value">85%</div>
+        <div class="stat-note">Aspek teknis (20% metode)</div>
+      </div>
+    </section>
+
+    <!-- Toolbar -->
+    <section class="toolbar">
+      <div class="toolbar-row">
+        <div class="btn-group">
+          <button class="btn active" data-filter="all" id="fAll">Semua</button>
+          <button class="btn" data-filter="todo" id="fTodo">Belum Selesai</button>
+          <button class="btn" data-filter="done" id="fDone">Sudah Selesai</button>
+        </div>
+        <input type="search" class="search-input" id="searchInput" placeholder="Cari tugas (mis. Cell 26, PDF, video, README, F2-8)..." />
+        <div class="btn-group">
+          <button class="btn btn-primary" id="btnCopyMd" title="Salin status checklist terbaru dalam format Markdown">Salin Markdown</button>
+          <button class="btn" id="btnDownloadMd" title="Unduh CHECKLIST_TUGAS_AKHIR.md terbaru">Unduh .md</button>
+          <button class="btn" id="btnExportJson" title="Backup progres dan catatan ke file JSON">Backup JSON</button>
+          <button class="btn" id="btnImportJson" title="Pulihkan progres dari file JSON">Impor JSON</button>
+          <input type="file" id="importFileInput" accept="application/json" style="display:none" />
+          <button class="btn" id="btnTheme" title="Ubah mode gelap/terang">Mode Gelap</button>
+          <button class="btn btn-danger" id="btnReset" title="Kembalikan centang ke hasil audit awal">Reset Baseline</button>
+        </div>
+      </div>
+      <div class="phase-chips" id="phaseChips"></div>
+    </section>
+
+    <!-- Phases Container -->
+    <main id="phasesContainer"></main>
+
+    <!-- Reference Tabs -->
+    <section class="ref-panel">
+      <div class="ref-tabs">
+        <button class="ref-tab active" data-tab="rubrik">Rubrik Penilaian (85% / 15%)</button>
+        <button class="ref-tab" data-tab="hasil">Hasil Eksperimen Aktual</button>
+        <button class="ref-tab" data-tab="placeholder">Placeholder Notebook</button>
+        <button class="ref-tab" data-tab="video">Alokasi Video (8–12 Menit)</button>
+      </div>
+      <div class="ref-body">
+        <!-- Tab 1: Rubrik -->
+        <div class="ref-pane active" id="tab-rubrik">
+          <p style="margin-top:0;color:var(--text-muted);font-size:13.5px;">
+            <strong>Prinsip Utama (Halaman 15 Panduan):</strong> Yang dinilai bukan sekadar program berjalan, melainkan kemampuan menjelaskan <em>mengapa</em> metode dipilih, <em>bagaimana</em> bekerja, <em>apa bukti keberhasilannya</em>, <em>kapan gagal</em>, dan <em>bagaimana ditingkatkan</em>.
+          </p>
+          <div class="bar-row"><div>Implementasi &amp; pemahaman metode</div><div class="bar-track"><div class="bar-val" style="width:100%"></div></div><div><strong>20%</strong></div></div>
+          <div class="bar-row"><div>Preprocessing &amp; pipeline</div><div class="bar-track"><div class="bar-val" style="width:75%"></div></div><div><strong>15%</strong></div></div>
+          <div class="bar-row"><div>Feature extraction / analisis hasil</div><div class="bar-track"><div class="bar-val" style="width:75%"></div></div><div><strong>15%</strong></div></div>
+          <div class="bar-row"><div>Evaluasi, eksperimen, &amp; perbandingan</div><div class="bar-track"><div class="bar-val" style="width:75%"></div></div><div><strong>15%</strong></div></div>
+          <div class="bar-row"><div>Rumusan masalah &amp; relevansi kasus</div><div class="bar-track"><div class="bar-val secondary" style="width:50%"></div></div><div><strong>10%</strong></div></div>
+          <div class="bar-row"><div>Dataset, kualitas data, &amp; dokumentasi</div><div class="bar-track"><div class="bar-val secondary" style="width:50%"></div></div><div><strong>10%</strong></div></div>
+          <div class="bar-row"><div>Kualitas video laporan (luaran utama)</div><div class="bar-track"><div class="bar-val success" style="width:25%"></div></div><div><strong>5%</strong></div></div>
+          <div class="bar-row"><div>Kualitas laporan tertulis (PDF)</div><div class="bar-track"><div class="bar-val success" style="width:25%"></div></div><div><strong>5%</strong></div></div>
+          <div class="bar-row"><div>Demonstrasi &amp; kesimpulan</div><div class="bar-track"><div class="bar-val success" style="width:25%"></div></div><div><strong>5%</strong></div></div>
+        </div>
+
+        <!-- Tab 2: Hasil Eksperimen -->
+        <div class="ref-pane" id="tab-hasil">
+          <div style="font-size:13.5px;font-weight:700;margin-bottom:4px;">Evaluasi Utama Hold-out — 43 Citra (valid + test) dari <code>hasil/evaluasi_holdout.csv</code></div>
+          <table>
+            <thead>
+              <tr><th>Metode</th><th>n_citra</th><th>MAE</th><th>Bias</th><th>% Tepat</th><th>Precision</th><th>Recall</th><th>F1</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>M1 Otsu global</td><td>43</td><td>5,279</td><td>-0,209</td><td>9,30%</td><td>0,538</td><td>0,529</td><td>0,533</td></tr>
+              <tr><td>M2 Adaptif lokal</td><td>43</td><td>21,674</td><td>+21,628</td><td>4,65%</td><td>0,283</td><td>0,801</td><td>0,418</td></tr>
+              <tr><td>M3 Adaptif + filter bentuk</td><td>43</td><td>4,791</td><td>-4,744</td><td>13,95%</td><td>0,977</td><td>0,584</td><td>0,731</td></tr>
+              <tr><td>M4 Adaptif dual-polaritas + filter bentuk</td><td>43</td><td>3,256</td><td>-2,791</td><td>20,93%</td><td>0,920</td><td>0,702</td><td>0,796</td></tr>
+              <tr style="background:var(--success-soft);font-weight:700;"><td>M4 (penyetelan: sigma=3,0, block=151, off=0,03)</td><td>43</td><td>2,791</td><td>-2,093</td><td>23,26%</td><td>0,902</td><td>0,742</td><td>0,814</td></tr>
+            </tbody>
+          </table>
+
+          <div style="font-size:13.5px;font-weight:700;margin:18px 0 6px;">Diagnosis Nasib 1.224 Koin GT Data Latih pada M4 Dual-Polaritas (<code>hasil/diagnosis_koin_latih.csv</code>)</div>
+          <div class="bar-row"><div>Diterima (terdeteksi benar; naik dari 54,1% di M3)</div><div class="bar-track"><div class="bar-val success" style="width:66.18%"></div></div><div><strong>66,2%</strong></div></div>
+          <div class="bar-row"><div>Ditolak: solidity rendah (sisa tantangan utama M4)</div><div class="bar-track"><div class="bar-val danger" style="width:21.08%"></div></div><div><strong>21,1%</strong></div></div>
+          <div class="bar-row"><div>Tidak ada komponen di pusat koin (turun dari 23,5% di M3)</div><div class="bar-track"><div class="bar-val danger" style="width:6.62%"></div></div><div><strong>6,6%</strong></div></div>
+          <div class="bar-row"><div>Ditolak: terlalu kecil</div><div class="bar-track"><div class="bar-val secondary" style="width:4.90%"></div></div><div><strong>4,9%</strong></div></div>
+          <div class="bar-row"><div>Ditolak: terlalu besar / terlalu lonjong</div><div class="bar-track"><div class="bar-val secondary" style="width:1.23%"></div></div><div><strong>1,2%</strong></div></div>
+        </div>
+
+        <!-- Tab 3: Placeholder Notebook -->
+        <div class="ref-pane" id="tab-placeholder">
+          <div style="font-size:13.5px;color:var(--text-muted);margin-bottom:8px;">
+            Daftar bagian yang masih berstatus <code>*(isi sendiri)*</code> atau perlu perhatian di <code>koin_counting_ramping.ipynb</code>:
+          </div>
+          <table>
+            <thead>
+              <tr><th>Sel</th><th>Bagian</th><th>Tindakan yang Diperlukan</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Cell 0</strong></td><td>Header Identitas &amp; Tahap 1</td><td><span class="badge badge-success">Sudah diisi</span> Nama, NIM, lisensi CC BY 4.0, tanggal akses 27 Nov 2026, rumusan masalah &amp; tujuan.</td></tr>
+              <tr><td><strong>Cell 7</strong></td><td>Deskripsi Dataset</td><td><span class="badge badge-success">Sudah diisi</span> 6 kelas Baht Thailand, 5 latar, pencahayaan/bayangan, poligon YOLOv8, temuan <code>valid/IMG_5075</code>, &amp; sitasi resmi.</td></tr>
+              <tr><td><strong>Cell 13</strong></td><td>Catatan Analisis Awal</td><td><span class="badge badge-success">Sudah diisi</span> 5 poin tantangan utama data hasil inspeksi visual &amp; statistik.</td></tr>
+              <tr><td><strong>Cell 22</strong></td><td>Analisis Kegagalan</td><td><span class="badge badge-success">Sudah tuntas</span> Output tampil penuh (tanpa <em>Output hidden</em>) &amp; tersimpan di <code>hasil/05_kasus_gagal.png</code>.</td></tr>
+              <tr><td><strong>Cell 29</strong></td><td>Demo Cepat 2 Citra (Video)</td><td><span class="badge badge-success">Sudah ditambahkan</span> Sel demo cepat (~7 dtk) untuk rekaman video segmen 05:00–07:30 (<code>hasil/08_demo_video_2citra.png</code>).</td></tr>
+              <tr><td><strong>Cell 30</strong></td><td>Tahap 8 — Kesimpulan &amp; Ref</td><td><span class="badge badge-success">Sudah diisi</span> 4 poin kesimpulan terverifikasi angka hold-out terbaru + 5 referensi ilmiah (CC BY 4.0, Otsu 1979, scikit-image, SciPy, NumPy/Matplotlib).</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Tab 4: Video Timeline -->
+        <div class="ref-pane" id="tab-video">
+          <div style="font-size:13.5px;color:var(--text-muted);">
+            Panduan pembagian waktu video laporan proyek (Bagian 12 Panduan, target total <strong>8–12 menit</strong>):
+          </div>
+          <div class="timeline" title="Proporsi durasi 8 segmen video (~12 menit)">
+            <div class="tl-seg" style="width:6.25%;background:#475569;">Buka</div>
+            <div class="tl-seg" style="width:10.4%;background:#2563eb;">Masalah</div>
+            <div class="tl-seg" style="width:8.3%;background:#0284c7;">Dataset</div>
+            <div class="tl-seg" style="width:16.7%;background:#1e3a8a;">Metodologi</div>
+            <div class="tl-seg" style="width:20.8%;background:#ea580c;">Demonstrasi Program</div>
+            <div class="tl-seg" style="width:16.7%;background:#1d4ed8;">Hasil &amp; Evaluasi</div>
+            <div class="tl-seg" style="width:12.5%;background:#15803d;">Kesimpulan</div>
+            <div class="tl-seg" style="width:8.35%;background:#64748b;">Ref</div>
+          </div>
+          <table>
+            <thead><tr><th>Waktu</th><th>Segmen</th><th>Isi Wajib</th></tr></thead>
+            <tbody>
+              <tr><td><strong>00:00–00:45</strong></td><td>Pembukaan &amp; Identitas</td><td>Judul proyek, Nama (Juyus Muhammad Adinulhaq), NIM (25/572923/PPA/07202), mata kuliah, gambaran singkat.</td></tr>
+              <tr><td><strong>00:45–02:00</strong></td><td>Permasalahan &amp; Tujuan</td><td>Masalah penghitungan &amp; ukuran koin, alasan pentingnya, dan target sistem.</td></tr>
+              <tr><td><strong>02:00–03:00</strong></td><td>Dataset &amp; Akuisisi Citra</td><td>Sumber Roboflow CC BY 4.0, 145 citra / 1.731 koin, contoh input, dan tantangan data.</td></tr>
+              <tr><td><strong>03:00–05:00</strong></td><td>Metodologi &amp; Pipeline</td><td>Diagram pipeline, preprocessing, polaritas otomatis, dan metode inti M1–M4.</td></tr>
+              <tr><td><strong>05:00–07:30</strong></td><td>Demonstrasi Program</td><td><em>Screen recording</em> program berjalan dari input citra → proses utama → output visual &amp; metrik.</td></tr>
+              <tr><td><strong>07:30–09:30</strong></td><td>Hasil &amp; Evaluasi</td><td>Visual hasil, perbandingan M1–M4 &amp; parameter, metrik hold-out, serta analisis berhasil/gagal.</td></tr>
+              <tr><td><strong>09:30–11:00</strong></td><td>Kesimpulan &amp; Pengembangan</td><td>Kesimpulan metode terbaik, keterbatasan, dan potensi perbaikan.</td></tr>
+              <tr><td><strong>Bagian akhir</strong></td><td>Referensi &amp; Kredit</td><td>Sitasi dataset CC BY 4.0, pustaka Python, dan referensi paper.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Tersinkronisasi 1-ke-1 dengan <code>pacd-ta/CHECKLIST_TUGAS_AKHIR.md</code> • Perubahan tersimpan otomatis di browser ini. Gunakan tombol <strong>Unduh .md</strong> untuk memperbarui berkas Markdown kapan saja.
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "pacd_ta_tracker_v7_25572923";
+    const PREV_STORAGE_KEYS = ["pacd_ta_tracker_v6_25572923", "pacd_ta_tracker_v5_25572923", "pacd_ta_tracker_v4_25572923", "pacd_ta_tracker_v3_25572923", "pacd_ta_tracker_v2_25572923", "pacd_ta_tracker_v1_25572923"];
+    const THEME_KEY = "pacd_ta_tracker_theme_v1";
+
+    const PHASES = [
+      {
+        id: "F0",
+        title: "Fase 0 — Administrasi & Ketentuan Awal",
+        desc: "Pemilihan studi kasus, konfirmasi dosen, dan persiapan identitas resmi.",
+        tasks: [
+          {
+            id: "F0-1",
+            done: true,
+            title: "Memilih 1 studi kasus dari daftar panduan (Kasus A: Penghitungan & Pengukuran Objek)",
+            detail: "Terpilih Kasus A pada domain penghitungan & pengukuran ukuran koin.",
+            tags: [{ label: "Tuntas", cls: "badge-success" }]
+          },
+          {
+            id: "F0-2",
+            done: true,
+            title: "Konfirmasi pengajuan pilihan proyek ke dosen",
+            detail: "Sudah dikonfirmasi langsung ke dosen bahwa Template Pengajuan Pilihan Proyek (Bagian 13 panduan) tidak wajib diisi.",
+            tags: [{ label: "Terkonfirmasi Dosen", cls: "badge-success" }]
+          },
+          {
+            id: "F0-3",
+            done: true,
+            title: "Menyiapkan identitas resmi mahasiswa untuk seluruh luaran",
+            detail: "Nama: Juyus Muhammad Adinulhaq | NIM: 25/572923/PPA/07202 | Mata kuliah: Analisis dan Pengolahan Citra Digital.",
+            tags: [{ label: "Identitas Siap", cls: "badge-success" }]
+          }
+        ]
+      },
+      {
+        id: "F1",
+        title: "Fase 1 — Tahap 1 s.d. 3: Rumusan Masalah, Dataset, & Analisis Awal",
+        desc: "Akuisisi dataset, eksplorasi awal citra, verifikasi karakteristik data, dan perumusan masalah (Bobot Teknis 20%).",
+        tasks: [
+          {
+            id: "F1-1",
+            done: true,
+            title: "Mengunduh & mengekstrak dataset publik Coins Counting v1 (Roboflow Universe)",
+            detail: "Tersedia di <code>data/coins-counting/</code>: 145 citra (train 102, valid 29, test 14), 1.731 koin, 6 kelas Bath, format YOLOv8, lisensi CC BY 4.0.",
+            tags: [{ label: "Ada di Workspace", cls: "badge-success" }]
+          },
+          {
+            id: "F1-2",
+            done: true,
+            title: "Menghitung statistik dasar dataset per split & resolusi",
+            detail: "Tersimpan di <code>hasil/deskripsi_dataset_per_split.csv</code> & <code>hasil/01_statistik_dataset.png</code> (139 citra 4032×3024, 6 citra 3024×4032, 3–12 koin/citra).",
+            tags: [{ label: "Ada di Workspace", cls: "badge-success" }]
+          },
+          {
+            id: "F1-3",
+            done: true,
+            title: "Menampilkan contoh citra asli + kotak GT, histogram intensitas, & indikator pencahayaan",
+            detail: "Tersimpan di <code>hasil/02_contoh_dan_histogram.png</code> beserta statistik kecerahan, kontras, dan gradien cahaya.",
+            tags: [{ label: "Ada di Workspace", cls: "badge-success" }]
+          },
+          {
+            id: "F1-4",
+            done: true,
+            title: "Verifikasi visual dataset & lengkapi tabel Deskripsi Dataset (Cell 7)",
+            detail: "Terverifikasi visual (6 kelas Baht Thailand, 5 variasi latar, bayangan tangan/HP, format poligon YOLOv8, temuan <code>valid/IMG_5075</code>) dan sudah diisi pada Cell 7 <code>koin_counting_ramping.ipynb</code>.",
+            tags: [{ label: "Selesai di Notebook", cls: "badge-success" }]
+          },
+          {
+            id: "F1-5",
+            done: true,
+            title: "Verifikasi halaman Roboflow (lisensi, sitasi, tanggal akses) & isi Cell 0",
+            detail: "Nama, NIM, lisensi CC BY 4.0, tanggal akses 27 November 2026, dan sitasi resmi sudah diisi pada Cell 0 & Cell 7 <code>koin_counting_ramping.ipynb</code>.",
+            tags: [{ label: "Selesai di Notebook", cls: "badge-success" }]
+          },
+          {
+            id: "F1-6",
+            done: true,
+            title: "Menulis rumusan masalah, tujuan, pertanyaan analisis, & Catatan Analisis Awal (Cell 13)",
+            detail: "Rumusan masalah, tujuan, pertanyaan analisis, dan output diharapkan telah ditambahkan di Cell 0 serta 5 poin tantangan data pada Cell 13 <code>koin_counting_ramping.ipynb</code>.",
+            tags: [{ label: "Bobot 10%", cls: "badge-primary" }, { label: "Selesai di Notebook", cls: "badge-success" }]
+          }
+        ]
+      },
+      {
+        id: "F2",
+        title: "Fase 2 — Tahap 4 s.d. 7: Pipeline, Eksperimen, Pengukuran, & Evaluasi",
+        desc: "Inti teknis proyek: preprocessing, perbandingan metode M1–M4, fitur ukuran, dan evaluasi kuantitatif (Bobot Teknis 65%).",
+        tasks: [
+          {
+            id: "F2-1",
+            done: true,
+            title: "Implementasi tahap preprocessing & pembersihan morfologi",
+            detail: "Resize sisi terpanjang 800 px, grayscale, Gaussian blur (sigma=1.5), deteksi polaritas otomatis dari tepi citra, opening, fill holes, dan hapus objek kecil.",
+            tags: [{ label: "Ada di Notebook", cls: "badge-success" }]
+          },
+          {
+            id: "F2-2",
+            done: true,
+            title: "Implementasi & perbandingan 4 metode segmentasi progresif (M1–M4)",
+            detail: "M1 Otsu global, M2 Adaptif lokal, M3 Adaptif + filter bentuk, dan M4 Adaptif dual-polaritas + filter bentuk (variasi Watershed/Otsu+filter/Closing dicatat di Cell 14). Visual di <code>hasil/03_perbandingan_segmentasi.png</code>.",
+            tags: [{ label: "Bobot 20%", cls: "badge-primary" }, { label: "Ada di Workspace", cls: "badge-success" }]
+          },
+          {
+            id: "F2-3",
+            done: true,
+            title: "Ekstraksi fitur & pengukuran objek (regionprops)",
+            detail: "Mengukur luas, diameter ekuivalen, perimeter, solidity, eksentrisitas, centroid, counting objek, dan error ukuran relatif terhadap kotak GT.",
+            tags: [{ label: "Ada di Notebook", cls: "badge-success" }]
+          },
+          {
+            id: "F2-4",
+            done: true,
+            title: "Evaluasi kuantitatif lengkap pada seluruh 145 citra",
+            detail: "Pencocokan Hungarian 1-to-1; metrik MAE, bias, % tepat, Precision, Recall, F1, MAE/bias ukuran relatif (<code>hasil/tabel_ringkasan_metode.csv</code>, <code>hasil/04_prediksi_vs_gt.png</code> versi boxplot + bar chart).",
+            tags: [{ label: "Ada di Workspace", cls: "badge-success" }]
+          },
+          {
+            id: "F2-5",
+            done: true,
+            title: "Sweep parameter M4 (60 citra latih) & evaluasi hold-out (43 citra valid+test)",
+            detail: "Tersimpan di <code>hasil/sweep_parameter_M4.csv</code> &amp; <code>hasil/evaluasi_holdout.csv</code> (M4 bawaan F1 = 0,796, MAE = 3,26; M4 penyetelan sigma=3,0: F1 = 0,814, MAE = 2,79, P = 0,902, R = 0,742).",
+            tags: [{ label: "Ada di Workspace", cls: "badge-success" }]
+          },
+          {
+            id: "F2-6",
+            done: true,
+            title: "Analisis performa per tingkat kecerahan & kemerataan pencahayaan",
+            detail: "Menggantikan bug <code>mae_per_kerapatan.csv</code> (dihapus); tersimpan di <code>hasil/mae_per_kecerahan.csv</code> dan <code>hasil/mae_per_pencahayaan.csv</code>.",
+            tags: [{ label: "Bug Diperbaiki", cls: "badge-success" }]
+          },
+          {
+            id: "F2-7",
+            done: true,
+            title: "Visualisasi kasus gagal & diagnosis polaritas M3 → M4",
+            detail: "Tersimpan di <code>hasil/05_kasus_gagal.png</code>, <code>hasil/06_diagnosis_penolakan.png</code>, &amp; <code>hasil/diagnosis_koin_latih.csv</code> (tanpa komponen pusat turun 23,53% → 6,62%; citra gagal total turun 16 → 0).",
+            tags: [{ label: "Ada di Workspace", cls: "badge-success" }]
+          },
+          {
+            id: "F2-8",
+            done: true,
+            title: "Analisis fitur ukuran M4 & penambahan sel Demo Cepat 2 Citra untuk video",
+            detail: "Ukuran M4 (<code>hasil/07_analisis_ukuran_koin.png</code>: n=1.166, r=0,9414, MAE_rel=3,88%, bias=-1,40%) &amp; Cell 29 Demo Cepat Video (<code>hasil/08_demo_video_2citra.png</code>).",
+            tags: [{ label: "Selesai di Workspace", cls: "badge-success" }]
+          },
+          {
+            id: "F2-9",
+            done: true,
+            title: "Menetapkan 1 notebook final yang bersih & memastikan output tidak tersembunyi",
+            detail: "Notebook lama (<code>koin_counting.ipynb</code>, <code>koin_counting-m1-m5.ipynb</code>) diarsipkan ke <code>arsip/</code>; hanya <code>koin_counting_ramping.ipynb</code> di root dan semua output tampil utuh.",
+            tags: [{ label: "Selesai", cls: "badge-success" }]
+          },
+          {
+            id: "F2-10",
+            done: true,
+            title: "Uji eksekusi bersih (Restart & Run All) pada notebook final",
+            detail: "Seluruh 31 sel <code>koin_counting_ramping.ipynb</code> dijalankan penuh dari awal sampai akhir tanpa error; 9 CSV &amp; 8 PNG di <code>hasil/</code> terverifikasi mutakhir.",
+            tags: [{ label: "Terverifikasi", cls: "badge-success" }]
+          }
+        ]
+      },
+      {
+        id: "F3",
+        title: "Fase 3 — Tahap 8 & Dokumentasi Teknis (README & Diagram Pipeline)",
+        desc: "Kesimpulan akhir di notebook, visualisasi alur pipeline, dan dokumentasi cara menjalankan program.",
+        tasks: [
+          {
+            id: "F3-1",
+            done: true,
+            title: "Mengisi Tahap 8 — Kesimpulan & Daftar Referensi pada Cell 30 notebook",
+            detail: "4 poin kesimpulan terverifikasi angka hold-out terbaru &amp; 5 referensi ilmiah (dataset CC BY 4.0, Otsu 1979, scikit-image, SciPy, NumPy/Matplotlib) sudah diisi di Cell 30.",
+            tags: [{ label: "Selesai di Notebook", cls: "badge-success" }]
+          },
+          {
+            id: "F3-2",
+            done: true,
+            title: "Membuat diagram alir pipeline untuk laporan & video",
+            detail: "Tersimpan di <code>hasil/00_diagram_pipeline.png</code> (300 DPI) &amp; <code>hasil/00_diagram_pipeline.svg</code> (vektor): 6 komponen wajib, M1–M4, umpan balik M3 → M4, &amp; jalur anti data leakage.",
+            tags: [{ label: "Bobot 15%", cls: "badge-primary" }, { label: "Selesai di Workspace", cls: "badge-success" }]
+          },
+          {
+            id: "F3-3",
+            done: true,
+            title: "Membuat file README.md",
+            detail: "Tersedia di <code>README.md</code> root proyek: identitas mahasiswa, ringkasan hasil hold-out M1–M4, struktur folder, kebutuhan pustaka, panduan jalankan lokal &amp; Colab, daftar output <code>hasil/</code>, serta sumber &amp; lisensi CC BY 4.0.",
+            tags: [{ label: "Selesai di Root", cls: "badge-success" }]
+          },
+          {
+            id: "F3-4",
+            done: true,
+            title: "Menyiapkan requirements.txt / daftar versi pustaka",
+            detail: "Tersedia di <code>requirements.txt</code> root proyek (numpy, scipy, pandas, matplotlib, scikit-image, Pillow, nbformat, jupyter).",
+            tags: [{ label: "Selesai di Root", cls: "badge-success" }]
+          }
+        ]
+      },
+      {
+        id: "F4",
+        title: "Fase 4 — Laporan Tertulis (PDF, 6–12 Halaman)",
+        desc: "Dokumentasi ilmiah 12 bagian wajib (Bagian 9 panduan), panjang isi 6–12 halaman di luar daftar pustaka & lampiran.",
+        tasks: [
+          {
+            id: "F4-1",
+            done: false,
+            title: "Bagian 1 — Halaman Judul & Identitas Mahasiswa",
+            detail: "Cantumkan judul proyek, Nama (Juyus Muhammad Adinulhaq), NIM (25/572923/PPA/07202), mata kuliah PACD, dan institusi.",
+            tags: [{ label: "Laporan PDF", cls: "badge-primary" }]
+          },
+          {
+            id: "F4-2",
+            done: false,
+            title: "Bagian 2 — Abstrak / Ringkasan Proyek",
+            detail: "Ringkas permasalahan, dataset (145 citra, 1.731 koin), perbandingan M1–M4, metrik hold-out utama, dan simpulan.",
+            tags: [{ label: "Laporan PDF", cls: "badge-primary" }]
+          },
+          {
+            id: "F4-3",
+            done: false,
+            title: "Bagian 3 — Pendahuluan",
+            detail: "Latar belakang penghitungan & pengukuran objek koin, rumusan masalah, tujuan, pertanyaan analisis, dan kontribusi.",
+            tags: [{ label: "Laporan PDF", cls: "badge-primary" }]
+          },
+          {
+            id: "F4-4",
+            done: false,
+            title: "Bagian 4 — Dataset",
+            detail: "Sumber Roboflow TryAnnotation, lisensi CC BY 4.0, jumlah & split (102/29/14), resolusi, karakteristik visual, serta gambar <code>01</code> & <code>02</code>.",
+            tags: [{ label: "Laporan PDF", cls: "badge-primary" }]
+          },
+          {
+            id: "F4-5",
+            done: false,
+            title: "Bagian 5 — Metodologi",
+            detail: "Sisipkan diagram alir pipeline, jelaskan alasan preprocessing, polaritas otomatis, mekanisme & parameter M1–M4, serta pencegahan data leakage (rentang luas dari train).",
+            tags: [{ label: "Bobot 15%", cls: "badge-primary" }]
+          },
+          {
+            id: "F4-6",
+            done: false,
+            title: "Bagian 6 — Implementasi",
+            detail: "Perangkat lunak, pustaka Python, lingkungan Colab/lokal, langkah eksperimen termasuk sweep parameter 60 citra latih & aturan margin 0,02.",
+            tags: [{ label: "Laporan PDF", cls: "badge-primary" }]
+          },
+          {
+            id: "F4-7",
+            done: false,
+            title: "Bagian 7 — Hasil (Hal. 6–7)",
+            detail: "Visual <code>03_perbandingan_segmentasi.png</code>, <code>04_prediksi_vs_gt.png</code>, tabel ringkasan 145 citra, tabel utama hold-out 43 citra (F1 M4 = 0,814), dan pengukuran ukuran M4 (<code>07_analisis_ukuran_koin.png</code>, r = 0,941, MAE_rel = 3,88%).",
+            tags: [{ label: "Laporan PDF", cls: "badge-primary" }]
+          },
+          {
+            id: "F4-8",
+            done: false,
+            title: "Bagian 8 — Evaluasi (Hal. 8–9)",
+            detail: "Definisi metrik, perbandingan mendalam M1–M4, hasil per tingkat kecerahan &amp; pencahayaan, analisis kasus gagal (<code>05_kasus_gagal.png</code>), dan bukti umpan balik diagnosis polaritas M3 → M4 (<code>06_diagnosis_penolakan.png</code>).",
+            tags: [{ label: "Bobot 15%", cls: "badge-primary" }]
+          },
+          {
+            id: "F4-9",
+            done: false,
+            title: "Bagian 9 — Diskusi (Hal. 10 atas)",
+            detail: "Interpretasi trade-off M3 vs M4, mengapa sigma=3,0 meningkatkan F1 hold-out, sisa kendala solidity rendah (21,1%), keterbatasan kotak GT &amp; tanpa skala mm², catatan variasi Watershed/Closing, dan rekomendasi pengembangan.",
+            tags: [{ label: "Laporan PDF", cls: "badge-primary" }]
+          },
+          {
+            id: "F4-10",
+            done: false,
+            title: "Bagian 10 — Kesimpulan",
+            detail: "Ringkasan padat yang menjawab tujuan & pertanyaan analisis secara terukur.",
+            tags: [{ label: "Laporan PDF", cls: "badge-primary" }]
+          },
+          {
+            id: "F4-11",
+            done: false,
+            title: "Bagian 11 — Daftar Pustaka",
+            detail: "Sitasi dataset Roboflow CC BY 4.0, Otsu (1979), threshold adaptif lokal, watershed, dokumentasi scikit-image/SciPy, dan pustaka kuliah.",
+            tags: [{ label: "Sitasi Wajib", cls: "badge-warning" }]
+          },
+          {
+            id: "F4-12",
+            done: false,
+            title: "Bagian 12 — Lampiran",
+            detail: "Potongan source code inti atau tautan repository/berkas notebook final.",
+            tags: [{ label: "Laporan PDF", cls: "badge-primary" }]
+          },
+          {
+            id: "F4-13",
+            done: false,
+            title: "Pemeriksaan akhir halaman (6–12 hal.), konsistensi angka, & ekspor PDF",
+            detail: "Pastikan isi utama 6–12 halaman (di luar referensi & lampiran), seluruh angka cocok dengan CSV di <code>hasil/</code>, bahasa ilmiah rapi, lalu ekspor ke PDF.",
+            tags: [{ label: "Luaran Wajib", cls: "badge-danger" }]
+          }
+        ]
+      },
+      {
+        id: "F5",
+        title: "Fase 5 — Video Laporan Proyek (Luaran Utama, 8–12 Menit)",
+        desc: "Video berdiri sendiri, dinarasikan sendiri oleh mahasiswa, menampilkan demo program & analisis berhasil/gagal (Bagian 11–12 panduan).",
+        tasks: [
+          {
+            id: "F5-1",
+            done: false,
+            title: "Membuat slide presentasi & materi visual pendukung",
+            detail: "Sejajar dengan laporan; tampilkan judul, Nama, NIM, mata kuliah, diagram pipeline, grafik hasil, sumber dataset CC BY 4.0, dan referensi.",
+            tags: [{ label: "Luaran Wajib", cls: "badge-danger" }]
+          },
+          {
+            id: "F5-2",
+            done: false,
+            title: "Menyusun naskah / storyboard video sesuai 8 segmen (8–12 menit)",
+            detail: "Atur durasi: Pembukaan (0:45), Masalah (1:15), Dataset (1:00), Metodologi (2:00), Demo (2:30), Hasil & Evaluasi (2:00), Kesimpulan (1:30), Referensi.",
+            tags: [{ label: "Luaran Utama", cls: "badge-danger" }]
+          },
+          {
+            id: "F5-3",
+            done: false,
+            title: "Menguasai pemahaman penuh seluruh kode & algoritma sebelum merekam",
+            detail: "Pastikan mampu menjelaskan alasan pemilihan metode, parameter, cara kerja M1–M4, dan diagnosis kegagalan (termasuk kode yang dibantu AI) — bobot rubrik 20%.",
+            tags: [{ label: "Bobot 20%", cls: "badge-primary" }]
+          },
+          {
+            id: "F5-4",
+            done: false,
+            title: "Merekam screen recording demonstrasi program (Cell 29 Demo Cepat 2 Citra)",
+            detail: "Jalankan Cell 29 (~7 detik) untuk menunjukkan input citra → proses M1–M4 → output <code>08_demo_video_2citra.png</code> (kondisi rapi &amp; berbayangan), lalu tampilkan tabel CSV hasil 145 citra.",
+            tags: [{ label: "Wajib di Video", cls: "badge-warning" }]
+          },
+          {
+            id: "F5-5",
+            done: false,
+            title: "Merekam narasi suara sendiri untuk seluruh segmen video",
+            detail: "Audio jernih, tempo nyaman diikuti, menjelaskan perbandingan minimal 2 metode serta analisis keberhasilan & kegagalan.",
+            tags: [{ label: "Luaran Utama", cls: "badge-danger" }]
+          },
+          {
+            id: "F5-6",
+            done: false,
+            title: "Mengedit & merender video utuh berdurasi 8–12 menit",
+            detail: "Gabungkan slide, screen recording demo, visualisasi hasil, dan narasi menjadi satu berkas video final dalam rentang durasi 8–12 menit.",
+            tags: [{ label: "Luaran Utama", cls: "badge-danger" }]
+          },
+          {
+            id: "F5-7",
+            done: false,
+            title: "Menonton ulang video penuh (cek audio, visual, durasi, & sifat berdiri sendiri)",
+            detail: "Pastikan penonton yang belum membaca laporan tetap memahami masalah, metode, hasil, dan keterbatasan hanya dari video.",
+            tags: [{ label: "Quality Check", cls: "badge-purple" }]
+          },
+          {
+            id: "F5-8",
+            done: false,
+            title: "Memverifikasi konsistensi angka & simpulan antara video, laporan PDF, dan notebook",
+            detail: "Pastikan angka hold-out (mis. F1 0,717; MAE 5,00), nama metode, dan kesimpulan tidak saling bertentangan.",
+            tags: [{ label: "Quality Check", cls: "badge-purple" }]
+          }
+        ]
+      },
+      {
+        id: "F6",
+        title: "Fase 6 — Checklist Resmi Sebelum Pengumpulan & Pengemasan",
+        desc: "10 poin pemeriksaan resmi Bagian 14 panduan (halaman 14–15) + verifikasi 6 luaran wajib.",
+        tasks: [
+          { id: "F6-1", done: false, title: "Studi kasus dan tujuan proyek jelas.", detail: "Poin resmi #1 Checklist Sebelum Pengumpulan (Bagian 14 panduan).", tags: [{ label: "QC Panduan", cls: "badge-purple" }] },
+          { id: "F6-2", done: false, title: "Dataset dan sumber data dicantumkan.", detail: "Poin resmi #2 Checklist Sebelum Pengumpulan (termasuk lisensi CC BY 4.0).", tags: [{ label: "QC Panduan", cls: "badge-purple" }] },
+          { id: "F6-3", done: false, title: "Pipeline pengolahan citra dijelaskan.", detail: "Poin resmi #3 Checklist Sebelum Pengumpulan.", tags: [{ label: "QC Panduan", cls: "badge-purple" }] },
+          { id: "F6-4", done: false, title: "Metode dan parameter dijelaskan.", detail: "Poin resmi #4 Checklist Sebelum Pengumpulan.", tags: [{ label: "QC Panduan", cls: "badge-purple" }] },
+          { id: "F6-5", done: false, title: "Minimal dua metode/variasi dibandingkan.", detail: "Poin resmi #5 Checklist Sebelum Pengumpulan (M1–M4 + sweep parameter).", tags: [{ label: "QC Panduan", cls: "badge-purple" }] },
+          { id: "F6-6", done: false, title: "Output divisualisasikan dengan jelas.", detail: "Poin resmi #6 Checklist Sebelum Pengumpulan.", tags: [{ label: "QC Panduan", cls: "badge-purple" }] },
+          { id: "F6-7", done: false, title: "Evaluasi dan analisis hasil disertakan.", detail: "Poin resmi #7 Checklist Sebelum Pengumpulan.", tags: [{ label: "QC Panduan", cls: "badge-purple" }] },
+          { id: "F6-8", done: false, title: "Keterbatasan dan kasus gagal dibahas.", detail: "Poin resmi #8 Checklist Sebelum Pengumpulan.", tags: [{ label: "QC Panduan", cls: "badge-purple" }] },
+          { id: "F6-9", done: false, title: "Kode dapat dijalankan dan disertakan.", detail: "Poin resmi #9 Checklist Sebelum Pengumpulan.", tags: [{ label: "QC Panduan", cls: "badge-purple" }] },
+          { id: "F6-10", done: false, title: "Video laporan dan laporan tertulis telah diperiksa; keduanya konsisten dengan hasil proyek.", detail: "Poin resmi #10 Checklist Sebelum Pengumpulan.", tags: [{ label: "QC Panduan", cls: "badge-purple" }] },
+          {
+            id: "F6-11",
+            done: false,
+            title: "Mengemas & mengumpulkan seluruh 6 luaran wajib",
+            detail: "1) Video laporan 8–12 menit, 2) Laporan PDF 6–12 hal., 3) Notebook final (.ipynb), 4) Dataset / tautan + lisensi CC BY 4.0, 5) README.md, 6) Materi visual pendukung (grafik hasil/, diagram pipeline, slide).",
+            tags: [{ label: "Pengumpulan Final", cls: "badge-danger" }]
+          }
+        ]
+      }
+    ];
+
+    // State management
+    let storageAvailable = true;
+    let state = {
+      checked: {},
+      notes: {},
+      collapsed: {},
+      editingNoteId: null,
+      filter: "all",
+      phaseFilter: "ALL",
+      query: ""
+    };
+
+    function buildDefaultChecked() {
+      const map = {};
+      PHASES.forEach(p => p.tasks.forEach(t => { map[t.id] = !!t.done; }));
+      return map;
+    }
+
+    function loadState() {
+      const defaults = buildDefaultChecked();
+      state.checked = { ...defaults };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            if (parsed.checked) {
+              Object.keys(defaults).forEach(k => {
+                if (typeof parsed.checked[k] === "boolean") state.checked[k] = parsed.checked[k];
+              });
+            }
+            if (parsed.notes && typeof parsed.notes === "object") state.notes = parsed.notes;
+            if (parsed.collapsed && typeof parsed.collapsed === "object") state.collapsed = parsed.collapsed;
+          }
+        } else {
+          for (const prevKey of PREV_STORAGE_KEYS) {
+            const prevRaw = localStorage.getItem(prevKey);
+            if (prevRaw) {
+              const prev = JSON.parse(prevRaw);
+              if (prev && typeof prev === "object") {
+                if (prev.checked) {
+                  Object.keys(defaults).forEach(k => {
+                    if (prev.checked[k] === true) state.checked[k] = true;
+                  });
+                }
+                if (prev.notes && typeof prev.notes === "object") state.notes = prev.notes;
+                if (prev.collapsed && typeof prev.collapsed === "object") state.collapsed = prev.collapsed;
+              }
+              break;
+            }
+          }
+        }
+      } catch (err) {
+        storageAvailable = false;
+        const st = document.getElementById("storageStatus");
+        if (st) st.textContent = "Mode Sesi (Gunakan Backup JSON / Unduh .md)";
+      }
+    }
+
+    function saveState() {
+      if (!storageAvailable) return;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          checked: state.checked,
+          notes: state.notes,
+          collapsed: state.collapsed,
+          updatedAt: new Date().toISOString()
+        }));
+      } catch (err) {
+        storageAvailable = false;
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function getAllTasks() {
+      const arr = [];
+      PHASES.forEach(p => p.tasks.forEach(t => arr.push({ ...t, phaseId: p.id })));
+      return arr;
+    }
+
+    function updateSummary() {
+      const all = getAllTasks();
+      const total = all.length;
+      const done = all.filter(t => !!state.checked[t.id]).length;
+      const todo = total - done;
+      const pct = total ? Math.round((done / total) * 1000) / 10 : 0;
+
+      const phasesDone = PHASES.filter(p => p.tasks.every(t => !!state.checked[t.id])).length;
+
+      document.getElementById("overallPct").textContent = pct.toFixed(1).replace(".0", "") + "%";
+      document.getElementById("overallRatio").textContent = `${done} / ${total}`;
+      document.getElementById("statDone").textContent = done;
+      document.getElementById("statTodo").textContent = todo;
+      document.getElementById("statPhases").textContent = `${phasesDone} / ${PHASES.length}`;
+
+      document.getElementById("fAll").textContent = `Semua (${total})`;
+      document.getElementById("fTodo").textContent = `Belum Selesai (${todo})`;
+      document.getElementById("fDone").textContent = `Sudah Selesai (${done})`;
+
+      const circ = 2 * Math.PI * 50;
+      const fg = document.getElementById("ringFg");
+      fg.style.strokeDasharray = circ.toFixed(2);
+      fg.style.strokeDashoffset = (circ * (1 - done / total)).toFixed(2);
+      fg.style.stroke = done === total ? "var(--success)" : "var(--primary)";
+    }
+
+    function renderPhaseChips() {
+      const wrap = document.getElementById("phaseChips");
+      wrap.innerHTML = "";
+
+      const allChip = document.createElement("button");
+      allChip.className = "chip" + (state.phaseFilter === "ALL" ? " active" : "");
+      allChip.textContent = "Semua Fase";
+      allChip.addEventListener("click", () => { state.phaseFilter = "ALL"; render(); });
+      wrap.appendChild(allChip);
+
+      PHASES.forEach(p => {
+        const d = p.tasks.filter(t => !!state.checked[t.id]).length;
+        const chip = document.createElement("button");
+        chip.className = "chip" + (state.phaseFilter === p.id ? " active" : "");
+        chip.textContent = `${p.id.replace("F", "Fase ")} (${d}/${p.tasks.length})`;
+        chip.addEventListener("click", () => {
+          state.phaseFilter = state.phaseFilter === p.id ? "ALL" : p.id;
+          render();
+        });
+        wrap.appendChild(chip);
+      });
+    }
+
+    function matchesFilters(task) {
+      const isDone = !!state.checked[task.id];
+      if (state.filter === "done" && !isDone) return false;
+      if (state.filter === "todo" && isDone) return false;
+      if (state.query.trim()) {
+        const q = state.query.trim().toLowerCase();
+        const note = (state.notes[task.id] || "").toLowerCase();
+        const hay = `${task.id} ${task.title} ${task.detail} ${note}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }
+
+    function renderPhases() {
+      const container = document.getElementById("phasesContainer");
+      container.innerHTML = "";
+      let visibleTaskCount = 0;
+
+      PHASES.forEach(phase => {
+        if (state.phaseFilter !== "ALL" && state.phaseFilter !== phase.id) return;
+
+        const visibleTasks = phase.tasks.filter(matchesFilters);
+        if (visibleTasks.length === 0) return;
+        visibleTaskCount += visibleTasks.length;
+
+        const doneInPhase = phase.tasks.filter(t => !!state.checked[t.id]).length;
+        const pctPhase = Math.round((doneInPhase / phase.tasks.length) * 100);
+        const isCollapsed = !!state.collapsed[phase.id] && !state.query.trim();
+
+        const card = document.createElement("section");
+        card.className = "phase-card" + (isCollapsed ? " collapsed" : "");
+
+        const header = document.createElement("div");
+        header.className = "phase-header";
+        header.innerHTML = `
+          <div class="phase-title-wrap">
+            <div class="phase-title">
+              <span class="chevron">&#9660;</span>
+              <span>${phase.title}</span>
+            </div>
+            <div class="phase-desc">${phase.desc}</div>
+          </div>
+          <div class="phase-meta">
+            <div class="mini-bar"><div class="mini-bar-fill ${doneInPhase === phase.tasks.length ? "done" : ""}" style="width:${pctPhase}%"></div></div>
+            <div class="phase-count">${doneInPhase}/${phase.tasks.length}</div>
+          </div>
+        `;
+        header.addEventListener("click", () => {
+          state.collapsed[phase.id] = !state.collapsed[phase.id];
+          saveState();
+          renderPhases();
+        });
+        card.appendChild(header);
+
+        const body = document.createElement("div");
+        body.className = "phase-body";
+
+        const ul = document.createElement("ul");
+        ul.className = "task-list";
+
+        visibleTasks.forEach(task => {
+          const isDone = !!state.checked[task.id];
+          const noteText = (state.notes[task.id] || "").trim();
+          const isEditing = state.editingNoteId === task.id;
+
+          const li = document.createElement("li");
+          li.className = "task-item" + (isDone ? " is-done" : "");
+
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.className = "task-checkbox";
+          cb.id = "cb-" + task.id;
+          cb.checked = isDone;
+          cb.addEventListener("change", () => {
+            state.checked[task.id] = cb.checked;
+            saveState();
+            render();
+          });
+
+          const content = document.createElement("div");
+          content.className = "task-content";
+
+          const top = document.createElement("div");
+          top.className = "task-top";
+
+          const idSpan = document.createElement("span");
+          idSpan.className = "task-id";
+          idSpan.textContent = task.id;
+          top.appendChild(idSpan);
+
+          (task.tags || []).forEach(tg => {
+            const b = document.createElement("span");
+            b.className = "badge " + tg.cls;
+            b.textContent = tg.label;
+            top.appendChild(b);
+          });
+
+          const titleLabel = document.createElement("label");
+          titleLabel.className = "task-title";
+          titleLabel.setAttribute("for", "cb-" + task.id);
+          titleLabel.textContent = task.title;
+
+          const detail = document.createElement("div");
+          detail.className = "task-detail";
+          detail.innerHTML = task.detail;
+
+          content.appendChild(top);
+          content.appendChild(titleLabel);
+          content.appendChild(detail);
+
+          if (noteText && !isEditing) {
+            const np = document.createElement("div");
+            np.className = "note-preview";
+            np.textContent = "Catatan: " + noteText;
+            content.appendChild(np);
+          }
+
+          const noteBtn = document.createElement("button");
+          noteBtn.className = "note-btn" + (noteText ? " has-note" : "");
+          noteBtn.textContent = isEditing ? "Tutup" : (noteText ? "Edit Catatan" : "+ Catatan");
+          noteBtn.addEventListener("click", () => {
+            state.editingNoteId = isEditing ? null : task.id;
+            renderPhases();
+          });
+
+          li.appendChild(cb);
+          li.appendChild(content);
+          li.appendChild(noteBtn);
+
+          if (isEditing) {
+            const noteBox = document.createElement("div");
+            noteBox.className = "task-note-box";
+            const ta = document.createElement("textarea");
+            ta.className = "task-note-input";
+            ta.placeholder = "Tulis catatan progres, link draft, atau kendala untuk tugas ini...";
+            ta.value = state.notes[task.id] || "";
+            ta.addEventListener("input", () => {
+              state.notes[task.id] = ta.value;
+              saveState();
+            });
+            noteBox.appendChild(ta);
+            li.appendChild(noteBox);
+          }
+
+          ul.appendChild(li);
+        });
+
+        body.appendChild(ul);
+        card.appendChild(body);
+        container.appendChild(card);
+      });
+
+      if (visibleTaskCount === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "Tidak ada tugas yang cocok dengan filter atau kata kunci pencarian saat ini.";
+        container.appendChild(empty);
+      }
+    }
+
+    function render() {
+      updateSummary();
+      renderPhaseChips();
+      renderPhases();
+    }
+
+    function stripHtml(html) {
+      const div = document.createElement("div");
+      div.innerHTML = html;
+      return div.textContent || "";
+    }
+
+    function generateMarkdown() {
+      const all = getAllTasks();
+      const done = all.filter(t => !!state.checked[t.id]).length;
+      const total = all.length;
+      const pct = ((done / total) * 100).toFixed(1).replace(".", ",");
+      const lines = [
+        "# Checklist Tugas Akhir — Analisis dan Pengolahan Citra Digital (PACD)",
+        "",
+        `- **Nama:** Juyus Muhammad Adinulhaq`,
+        `- **NIM:** \`25/572923/PPA/07202\``,
+        `- **Studi Kasus:** Kasus A — Penghitungan dan Pengukuran Objek (Koin)`,
+        `- **Progres Terakhir:** **${done} / ${total}** selesai (**${pct}%**) — diekspor ${new Date().toLocaleString("id-ID")}`,
+        ""
+      ];
+      PHASES.forEach(p => {
+        const pd = p.tasks.filter(t => !!state.checked[t.id]).length;
+        lines.push(`## ${p.title} (${pd}/${p.tasks.length})`, "");
+        p.tasks.forEach(t => {
+          const mark = state.checked[t.id] ? "x" : " ";
+          lines.push(`- [${mark}] **${t.id}** ${t.title} — ${stripHtml(t.detail)}`);
+          const note = (state.notes[t.id] || "").trim();
+          if (note) lines.push(`  - *Catatan:* ${note.replace(/\n/g, " ")}`);
+        });
+        lines.push("");
+      });
+      return lines.join("\n");
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // Theme
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      document.getElementById("btnTheme").textContent = theme === "dark" ? "Mode Terang" : "Mode Gelap";
+      try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+    }
+
+    function initTheme() {
+      let saved = "light";
+      try { saved = localStorage.getItem(THEME_KEY) || "light"; } catch (_) {}
+      applyTheme(saved);
+    }
+
+    // Event bindings
+    document.querySelectorAll("[data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-filter]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.filter = btn.getAttribute("data-filter");
+        render();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      state.query = e.target.value;
+      renderPhases();
+    });
+
+    document.getElementById("btnCopyMd").addEventListener("click", async () => {
+      const md = generateMarkdown();
+      try {
+        await navigator.clipboard.writeText(md);
+        showToast("Checklist Markdown disalin ke clipboard!");
+      } catch (_) {
+        downloadFile("CHECKLIST_TUGAS_AKHIR.md", md, "text/markdown;charset=utf-8");
+        showToast("Clipboard tidak tersedia — berkas .md langsung diunduh.");
+      }
+    });
+
+    document.getElementById("btnDownloadMd").addEventListener("click", () => {
+      downloadFile("CHECKLIST_TUGAS_AKHIR.md", generateMarkdown(), "text/markdown;charset=utf-8");
+      showToast("Berkas CHECKLIST_TUGAS_AKHIR.md diunduh.");
+    });
+
+    document.getElementById("btnExportJson").addEventListener("click", () => {
+      const payload = JSON.stringify({
+        student: "Juyus Muhammad Adinulhaq",
+        nim: "25/572923/PPA/07202",
+        exportedAt: new Date().toISOString(),
+        checked: state.checked,
+        notes: state.notes
+      }, null, 2);
+      downloadFile("pacd-ta-progress-backup.json", payload, "application/json;charset=utf-8");
+      showToast("Backup progres JSON diunduh.");
+    });
+
+    document.getElementById("btnImportJson").addEventListener("click", () => {
+      document.getElementById("importFileInput").click();
+    });
+
+    document.getElementById("importFileInput").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const defaults = buildDefaultChecked();
+          if (parsed.checked) {
+            Object.keys(defaults).forEach(k => {
+              if (typeof parsed.checked[k] === "boolean") state.checked[k] = parsed.checked[k];
+            });
+          }
+          if (parsed.notes && typeof parsed.notes === "object") state.notes = parsed.notes;
+          saveState();
+          render();
+          showToast("Progres berhasil dipulihkan dari JSON!");
+        } catch (err) {
+          showToast("Gagal membaca file JSON.");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    document.getElementById("btnTheme").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      applyTheme(cur === "dark" ? "light" : "dark");
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      if (!confirm("Kembalikan seluruh centang ke status baseline terbaru (17 selesai, 38 belum)? Catatan pribadi akan tetap disimpan.")) return;
+      state.checked = buildDefaultChecked();
+      saveState();
+      render();
+      showToast("Centang dikembalikan ke baseline audit awal.");
+    });
+
+    document.querySelectorAll(".ref-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".ref-tab").forEach(t => t.classList.remove("active"));
+        document.querySelectorAll(".ref-pane").forEach(p => p.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById("tab-" + tab.getAttribute("data-tab")).classList.add("active");
+      });
+    });
+
+    // Init
+    initTheme();
+    loadState();
+    render();
+  </script>
+</body>
+</html>

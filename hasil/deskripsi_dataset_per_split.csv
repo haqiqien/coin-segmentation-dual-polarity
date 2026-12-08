@@ -1,0 +1,4 @@
+split,n_citra,total_koin,koin_per_citra_rata2,koin_min,koin_maks
+test,14,168,12.0,12,12
+train,102,1224,12.0,12,12
+valid,29,339,11.69,3,12

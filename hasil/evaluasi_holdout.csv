@@ -1,0 +1,6 @@
+,n_citra,MAE,bias,persen_tepat,precision,recall,F1
+M1 Otsu global,43.0,5.2791,-0.2093,9.3023,0.5382,0.5286,0.5333
+M2 Adaptif lokal,43.0,21.6744,21.6279,4.6512,0.2825,0.8008,0.4177
+M3 Adaptif + filter bentuk,43.0,4.7907,-4.7442,13.9535,0.9769,0.5838,0.7309
+M4 Adaptif dual-polaritas + filter bentuk,43.0,3.2558,-2.7907,20.9302,0.9199,0.7022,0.7964
+M4 (hasil penyetelan),43.0,2.7907,-2.093,23.2558,0.9017,0.7416,0.8139

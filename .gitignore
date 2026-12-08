@@ -1,0 +1,22 @@
+# Dataset mentah & arsip besar (>100 MB batas GitHub; unduh dari Roboflow CC BY 4.0)
+*.zip
+data/
+
+# Arsip notebook versi lama (hanya 1 notebook final di root)
+arsip/
+
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
