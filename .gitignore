@@ -2,13 +2,21 @@
 *.zip
 data/
 
-# Arsip notebook & slide versi lama (hanya versi final di folder utama)
+# Arsip versi lama & template mentah
 arsip/
-
-# Template PPTX mentah, berkas video MP4 besar (>50 MB), & paket bundel pengumpulan lokal
 UGM WIDE-v2/
+
+# Berkas video MP4 besar (>50 MB) & paket bundel pengumpulan lokal
 *.mp4
 PACD_TA_Juyus_Muhammad_Adinulhaq_25572923/
+
+# Berkas kerja internal (tetap tersimpan lokal, tidak dipublikasikan ke GitHub)
+pacd-ta/
+panduan dan deskripsi tugas akhir pacd.*
+laporan/*.docx
+laporan/*.md
+video/build_slides*.py
+video/naskah_dan_storyboard_video.md
 
 # Python & Jupyter
 __pycache__/
