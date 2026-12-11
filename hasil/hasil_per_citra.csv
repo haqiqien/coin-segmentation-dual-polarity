@@ -27,10 +27,10 @@ IMG_5059_jpg.rf.226f6830ac3a4d237a6763fd5775107f.jpg,test,M1 Otsu global,12,10,-
 IMG_5059_jpg.rf.226f6830ac3a4d237a6763fd5775107f.jpg,test,M2 Adaptif lokal,12,45,33,12,33,0,gelap,rata
 IMG_5059_jpg.rf.226f6830ac3a4d237a6763fd5775107f.jpg,test,M3 Adaptif + filter bentuk,12,9,-3,9,0,3,gelap,rata
 IMG_5059_jpg.rf.226f6830ac3a4d237a6763fd5775107f.jpg,test,M4 Adaptif dual-polaritas + filter bentuk,12,9,-3,9,0,3,gelap,rata
-IMG_5073_jpg.rf.7242cec7bd2350362313dee27f084e6d.jpg,test,M1 Otsu global,12,12,0,11,1,1,sedang,tidak rata
-IMG_5073_jpg.rf.7242cec7bd2350362313dee27f084e6d.jpg,test,M2 Adaptif lokal,12,15,3,12,3,0,sedang,tidak rata
-IMG_5073_jpg.rf.7242cec7bd2350362313dee27f084e6d.jpg,test,M3 Adaptif + filter bentuk,12,12,0,12,0,0,sedang,tidak rata
-IMG_5073_jpg.rf.7242cec7bd2350362313dee27f084e6d.jpg,test,M4 Adaptif dual-polaritas + filter bentuk,12,12,0,12,0,0,sedang,tidak rata
+IMG_5073_jpg.rf.7242cec7bd2350362313dee27f084e6d.jpg,test,M1 Otsu global,12,12,0,11,1,1,terang,tidak rata
+IMG_5073_jpg.rf.7242cec7bd2350362313dee27f084e6d.jpg,test,M2 Adaptif lokal,12,15,3,12,3,0,terang,tidak rata
+IMG_5073_jpg.rf.7242cec7bd2350362313dee27f084e6d.jpg,test,M3 Adaptif + filter bentuk,12,12,0,12,0,0,terang,tidak rata
+IMG_5073_jpg.rf.7242cec7bd2350362313dee27f084e6d.jpg,test,M4 Adaptif dual-polaritas + filter bentuk,12,12,0,12,0,0,terang,tidak rata
 IMG_5077_jpg.rf.3cbfa7a955d984e815fb57d74faf4dbb.jpg,test,M1 Otsu global,12,5,-7,2,3,10,sedang,tidak rata
 IMG_5077_jpg.rf.3cbfa7a955d984e815fb57d74faf4dbb.jpg,test,M2 Adaptif lokal,12,12,0,11,1,1,sedang,tidak rata
 IMG_5077_jpg.rf.3cbfa7a955d984e815fb57d74faf4dbb.jpg,test,M3 Adaptif + filter bentuk,12,10,-2,10,0,2,sedang,tidak rata
@@ -243,10 +243,10 @@ IMG_5030_jpg.rf.2ee2d8ad2dffbde16c698085fd88d00c.jpg,train,M1 Otsu global,12,4,-
 IMG_5030_jpg.rf.2ee2d8ad2dffbde16c698085fd88d00c.jpg,train,M2 Adaptif lokal,12,19,7,2,17,10,terang,rata
 IMG_5030_jpg.rf.2ee2d8ad2dffbde16c698085fd88d00c.jpg,train,M3 Adaptif + filter bentuk,12,1,-11,1,0,11,terang,rata
 IMG_5030_jpg.rf.2ee2d8ad2dffbde16c698085fd88d00c.jpg,train,M4 Adaptif dual-polaritas + filter bentuk,12,7,-5,6,1,6,terang,rata
-IMG_5031_jpg.rf.139d62799444e56c6bc6d79bacaa8d3c.jpg,train,M1 Otsu global,12,9,-3,3,6,9,terang,agak miring
-IMG_5031_jpg.rf.139d62799444e56c6bc6d79bacaa8d3c.jpg,train,M2 Adaptif lokal,12,21,9,6,15,6,terang,agak miring
-IMG_5031_jpg.rf.139d62799444e56c6bc6d79bacaa8d3c.jpg,train,M3 Adaptif + filter bentuk,12,5,-7,3,2,9,terang,agak miring
-IMG_5031_jpg.rf.139d62799444e56c6bc6d79bacaa8d3c.jpg,train,M4 Adaptif dual-polaritas + filter bentuk,12,7,-5,5,2,7,terang,agak miring
+IMG_5031_jpg.rf.139d62799444e56c6bc6d79bacaa8d3c.jpg,train,M1 Otsu global,12,9,-3,3,6,9,terang,tidak rata
+IMG_5031_jpg.rf.139d62799444e56c6bc6d79bacaa8d3c.jpg,train,M2 Adaptif lokal,12,21,9,6,15,6,terang,tidak rata
+IMG_5031_jpg.rf.139d62799444e56c6bc6d79bacaa8d3c.jpg,train,M3 Adaptif + filter bentuk,12,5,-7,3,2,9,terang,tidak rata
+IMG_5031_jpg.rf.139d62799444e56c6bc6d79bacaa8d3c.jpg,train,M4 Adaptif dual-polaritas + filter bentuk,12,7,-5,5,2,7,terang,tidak rata
 IMG_5032_jpg.rf.40973160554ac41c8b09b96802c6f398.jpg,train,M1 Otsu global,12,15,3,3,12,9,gelap,rata
 IMG_5032_jpg.rf.40973160554ac41c8b09b96802c6f398.jpg,train,M2 Adaptif lokal,12,22,10,5,17,7,gelap,rata
 IMG_5032_jpg.rf.40973160554ac41c8b09b96802c6f398.jpg,train,M3 Adaptif + filter bentuk,12,3,-9,3,0,9,gelap,rata
@@ -259,10 +259,10 @@ IMG_5034_jpg.rf.c116dd3d675966b7c44b2fef6d17a176.jpg,train,M1 Otsu global,12,9,-
 IMG_5034_jpg.rf.c116dd3d675966b7c44b2fef6d17a176.jpg,train,M2 Adaptif lokal,12,14,2,2,12,10,gelap,agak miring
 IMG_5034_jpg.rf.c116dd3d675966b7c44b2fef6d17a176.jpg,train,M3 Adaptif + filter bentuk,12,1,-11,1,0,11,gelap,agak miring
 IMG_5034_jpg.rf.c116dd3d675966b7c44b2fef6d17a176.jpg,train,M4 Adaptif dual-polaritas + filter bentuk,12,6,-6,4,2,8,gelap,agak miring
-IMG_5035_jpg.rf.d1096005933098d3d446c6a8bc3c762d.jpg,train,M1 Otsu global,12,16,4,3,13,9,gelap,agak miring
-IMG_5035_jpg.rf.d1096005933098d3d446c6a8bc3c762d.jpg,train,M2 Adaptif lokal,12,23,11,5,18,7,gelap,agak miring
-IMG_5035_jpg.rf.d1096005933098d3d446c6a8bc3c762d.jpg,train,M3 Adaptif + filter bentuk,12,2,-10,2,0,10,gelap,agak miring
-IMG_5035_jpg.rf.d1096005933098d3d446c6a8bc3c762d.jpg,train,M4 Adaptif dual-polaritas + filter bentuk,12,6,-6,5,1,7,gelap,agak miring
+IMG_5035_jpg.rf.d1096005933098d3d446c6a8bc3c762d.jpg,train,M1 Otsu global,12,16,4,3,13,9,sedang,agak miring
+IMG_5035_jpg.rf.d1096005933098d3d446c6a8bc3c762d.jpg,train,M2 Adaptif lokal,12,23,11,5,18,7,sedang,agak miring
+IMG_5035_jpg.rf.d1096005933098d3d446c6a8bc3c762d.jpg,train,M3 Adaptif + filter bentuk,12,2,-10,2,0,10,sedang,agak miring
+IMG_5035_jpg.rf.d1096005933098d3d446c6a8bc3c762d.jpg,train,M4 Adaptif dual-polaritas + filter bentuk,12,6,-6,5,1,7,sedang,agak miring
 IMG_5036_jpg.rf.a7707f5ba2afb784564c6aa086e8a411.jpg,train,M1 Otsu global,12,23,11,3,20,9,gelap,agak miring
 IMG_5036_jpg.rf.a7707f5ba2afb784564c6aa086e8a411.jpg,train,M2 Adaptif lokal,12,26,14,6,20,6,gelap,agak miring
 IMG_5036_jpg.rf.a7707f5ba2afb784564c6aa086e8a411.jpg,train,M3 Adaptif + filter bentuk,12,3,-9,3,0,9,gelap,agak miring
@@ -435,10 +435,10 @@ IMG_5111_jpg.rf.630c48d6686ab13df156b800431ae5da.jpg,train,M1 Otsu global,12,5,-
 IMG_5111_jpg.rf.630c48d6686ab13df156b800431ae5da.jpg,train,M2 Adaptif lokal,12,8,-4,7,1,5,gelap,agak miring
 IMG_5111_jpg.rf.630c48d6686ab13df156b800431ae5da.jpg,train,M3 Adaptif + filter bentuk,12,4,-8,4,0,8,gelap,agak miring
 IMG_5111_jpg.rf.630c48d6686ab13df156b800431ae5da.jpg,train,M4 Adaptif dual-polaritas + filter bentuk,12,4,-8,4,0,8,gelap,agak miring
-IMG_5113_jpg.rf.1595bec96ef58d7ce371d44db4cdd28a.jpg,train,M1 Otsu global,12,3,-9,2,1,10,sedang,rata
-IMG_5113_jpg.rf.1595bec96ef58d7ce371d44db4cdd28a.jpg,train,M2 Adaptif lokal,12,19,7,7,12,5,sedang,rata
-IMG_5113_jpg.rf.1595bec96ef58d7ce371d44db4cdd28a.jpg,train,M3 Adaptif + filter bentuk,12,0,-12,0,0,12,sedang,rata
-IMG_5113_jpg.rf.1595bec96ef58d7ce371d44db4cdd28a.jpg,train,M4 Adaptif dual-polaritas + filter bentuk,12,2,-10,2,0,10,sedang,rata
+IMG_5113_jpg.rf.1595bec96ef58d7ce371d44db4cdd28a.jpg,train,M1 Otsu global,12,3,-9,2,1,10,sedang,agak miring
+IMG_5113_jpg.rf.1595bec96ef58d7ce371d44db4cdd28a.jpg,train,M2 Adaptif lokal,12,19,7,7,12,5,sedang,agak miring
+IMG_5113_jpg.rf.1595bec96ef58d7ce371d44db4cdd28a.jpg,train,M3 Adaptif + filter bentuk,12,0,-12,0,0,12,sedang,agak miring
+IMG_5113_jpg.rf.1595bec96ef58d7ce371d44db4cdd28a.jpg,train,M4 Adaptif dual-polaritas + filter bentuk,12,2,-10,2,0,10,sedang,agak miring
 IMG_5116_jpg.rf.a4a0e12ee9f5d98b03c2dce35cb5d61d.jpg,train,M1 Otsu global,12,8,-4,2,6,10,gelap,tidak rata
 IMG_5116_jpg.rf.a4a0e12ee9f5d98b03c2dce35cb5d61d.jpg,train,M2 Adaptif lokal,12,18,6,9,9,3,gelap,tidak rata
 IMG_5116_jpg.rf.a4a0e12ee9f5d98b03c2dce35cb5d61d.jpg,train,M3 Adaptif + filter bentuk,12,0,-12,0,0,12,gelap,tidak rata

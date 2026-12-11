@@ -870,8 +870,8 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "pacd_ta_tracker_v7_25572923";
-    const PREV_STORAGE_KEYS = ["pacd_ta_tracker_v6_25572923", "pacd_ta_tracker_v5_25572923", "pacd_ta_tracker_v4_25572923", "pacd_ta_tracker_v3_25572923", "pacd_ta_tracker_v2_25572923", "pacd_ta_tracker_v1_25572923"];
+    const STORAGE_KEY = "pacd_ta_tracker_v11_25572923";
+    const PREV_STORAGE_KEYS = ["pacd_ta_tracker_v10_25572923", "pacd_ta_tracker_v9_25572923", "pacd_ta_tracker_v8_25572923", "pacd_ta_tracker_v7_25572923", "pacd_ta_tracker_v6_25572923", "pacd_ta_tracker_v5_25572923", "pacd_ta_tracker_v4_25572923", "pacd_ta_tracker_v3_25572923", "pacd_ta_tracker_v2_25572923", "pacd_ta_tracker_v1_25572923"];
     const THEME_KEY = "pacd_ta_tracker_theme_v1";
 
     const PHASES = [
@@ -1071,94 +1071,94 @@
         tasks: [
           {
             id: "F4-1",
-            done: false,
+            done: true,
             title: "Bagian 1 — Halaman Judul & Identitas Mahasiswa",
-            detail: "Cantumkan judul proyek, Nama (Juyus Muhammad Adinulhaq), NIM (25/572923/PPA/07202), mata kuliah PACD, dan institusi.",
-            tags: [{ label: "Laporan PDF", cls: "badge-primary" }]
+            detail: "Terisi lengkap di <code>laporan/Laporan_Tugas_Akhir_PACD_Juyus_25572923.docx</code> (Judul, Nama, NIM, Dr. Raden Sumiharto, S.Si., M.Kom., Magister Ilmu Komputer FMIPA UGM, Semester 2 / 2026).",
+            tags: [{ label: "Selesai di laporan/", cls: "badge-success" }]
           },
           {
             id: "F4-2",
-            done: false,
+            done: true,
             title: "Bagian 2 — Abstrak / Ringkasan Proyek",
-            detail: "Ringkas permasalahan, dataset (145 citra, 1.731 koin), perbandingan M1–M4, metrik hold-out utama, dan simpulan.",
-            tags: [{ label: "Laporan PDF", cls: "badge-primary" }]
+            detail: "Ringkasan masalah, dataset (145 citra, 1.731 koin), perbandingan M1–M4, metrik hold-out utama (F1 = 0,814, r = 0,941), dan simpulan sudah selesai.",
+            tags: [{ label: "Selesai di laporan/", cls: "badge-success" }]
           },
           {
             id: "F4-3",
-            done: false,
+            done: true,
             title: "Bagian 3 — Pendahuluan",
-            detail: "Latar belakang penghitungan & pengukuran objek koin, rumusan masalah, tujuan, pertanyaan analisis, dan kontribusi.",
-            tags: [{ label: "Laporan PDF", cls: "badge-primary" }]
+            detail: "Latar belakang penghitungan &amp; pengukuran objek koin, rumusan masalah, tujuan, 3 pertanyaan analisis, dan kontribusi sudah selesai.",
+            tags: [{ label: "Selesai di laporan/", cls: "badge-success" }]
           },
           {
             id: "F4-4",
-            done: false,
+            done: true,
             title: "Bagian 4 — Dataset",
-            detail: "Sumber Roboflow TryAnnotation, lisensi CC BY 4.0, jumlah & split (102/29/14), resolusi, karakteristik visual, serta gambar <code>01</code> & <code>02</code>.",
-            tags: [{ label: "Laporan PDF", cls: "badge-primary" }]
+            detail: "Sumber Roboflow TryAnnotation, lisensi CC BY 4.0, Tabel 1 split (102/29/14), resolusi, 5 tantangan data (+ <code>valid/IMG_5075</code>), serta Gambar 1 &amp; 2 tersemat.",
+            tags: [{ label: "Selesai di laporan/", cls: "badge-success" }]
           },
           {
             id: "F4-5",
-            done: false,
+            done: true,
             title: "Bagian 5 — Metodologi",
-            detail: "Sisipkan diagram alir pipeline, jelaskan alasan preprocessing, polaritas otomatis, mekanisme & parameter M1–M4, serta pencegahan data leakage (rentang luas dari train).",
-            tags: [{ label: "Bobot 15%", cls: "badge-primary" }]
+            detail: "Diagram pipeline (<code>00_diagram_pipeline.png</code>) tersemat, alasan preprocessing, Tabel 2 M1–M4 &amp; parameter, anti data leakage, serta catatan variasi Watershed/Otsu+filter/Closing.",
+            tags: [{ label: "Bobot 15%", cls: "badge-primary" }, { label: "Selesai di laporan/", cls: "badge-success" }]
           },
           {
             id: "F4-6",
-            done: false,
+            done: true,
             title: "Bagian 6 — Implementasi",
-            detail: "Perangkat lunak, pustaka Python, lingkungan Colab/lokal, langkah eksperimen termasuk sweep parameter 60 citra latih & aturan margin 0,02.",
-            tags: [{ label: "Laporan PDF", cls: "badge-primary" }]
+            detail: "Perangkat lunak, versi pustaka Python, lingkungan lokal/Colab, dan protokol eksperimen termasuk sweep 60 citra latih &amp; margin 0,02 sudah selesai.",
+            tags: [{ label: "Selesai di laporan/", cls: "badge-success" }]
           },
           {
             id: "F4-7",
-            done: false,
+            done: true,
             title: "Bagian 7 — Hasil (Hal. 6–7)",
-            detail: "Visual <code>03_perbandingan_segmentasi.png</code>, <code>04_prediksi_vs_gt.png</code>, tabel ringkasan 145 citra, tabel utama hold-out 43 citra (F1 M4 = 0,814), dan pengukuran ukuran M4 (<code>07_analisis_ukuran_koin.png</code>, r = 0,941, MAE_rel = 3,88%).",
-            tags: [{ label: "Laporan PDF", cls: "badge-primary" }]
+            detail: "Gambar 4–6 (<code>03</code>, <code>04</code>, <code>07</code>) tersemat, Tabel 3 hold-out 43 citra (F1 M4 = 0,814), Tabel 4 145 citra, dan pengukuran ukuran M4 (r = 0,941, MAE_rel = 3,88%).",
+            tags: [{ label: "Selesai di laporan/", cls: "badge-success" }]
           },
           {
             id: "F4-8",
-            done: false,
+            done: true,
             title: "Bagian 8 — Evaluasi (Hal. 8–9)",
-            detail: "Definisi metrik, perbandingan mendalam M1–M4, hasil per tingkat kecerahan &amp; pencahayaan, analisis kasus gagal (<code>05_kasus_gagal.png</code>), dan bukti umpan balik diagnosis polaritas M3 → M4 (<code>06_diagnosis_penolakan.png</code>).",
-            tags: [{ label: "Bobot 15%", cls: "badge-primary" }]
+            detail: "Analisis progresi M1–M4, Tabel 5 per kecerahan &amp; pencahayaan, Gambar 7 kasus gagal (<code>05</code>), Tabel 6 &amp; Gambar 8 diagnosis polaritas M3 → M4 (<code>06</code>) sudah selesai.",
+            tags: [{ label: "Bobot 15%", cls: "badge-primary" }, { label: "Selesai di laporan/", cls: "badge-success" }]
           },
           {
             id: "F4-9",
-            done: false,
+            done: true,
             title: "Bagian 9 — Diskusi (Hal. 10 atas)",
-            detail: "Interpretasi trade-off M3 vs M4, mengapa sigma=3,0 meningkatkan F1 hold-out, sisa kendala solidity rendah (21,1%), keterbatasan kotak GT &amp; tanpa skala mm², catatan variasi Watershed/Closing, dan rekomendasi pengembangan.",
-            tags: [{ label: "Laporan PDF", cls: "badge-primary" }]
+            detail: "Trade-off Precision–Recall M3 vs M4, efek sigma=3,0, sisa kendala solidity rendah (21,1%), keterbatasan kotak GT &amp; tanpa skala mm², dan rekomendasi pengembangan sudah selesai.",
+            tags: [{ label: "Selesai di laporan/", cls: "badge-success" }]
           },
           {
             id: "F4-10",
-            done: false,
+            done: true,
             title: "Bagian 10 — Kesimpulan",
-            detail: "Ringkasan padat yang menjawab tujuan & pertanyaan analisis secara terukur.",
-            tags: [{ label: "Laporan PDF", cls: "badge-primary" }]
+            detail: "4 poin kesimpulan padat yang menjawab tujuan &amp; pertanyaan analisis sesuai angka hold-out terbaru sudah selesai.",
+            tags: [{ label: "Selesai di laporan/", cls: "badge-success" }]
           },
           {
             id: "F4-11",
-            done: false,
+            done: true,
             title: "Bagian 11 — Daftar Pustaka",
-            detail: "Sitasi dataset Roboflow CC BY 4.0, Otsu (1979), threshold adaptif lokal, watershed, dokumentasi scikit-image/SciPy, dan pustaka kuliah.",
-            tags: [{ label: "Sitasi Wajib", cls: "badge-warning" }]
+            detail: "6 referensi ilmiah lengkap (dataset Roboflow CC BY 4.0, Otsu 1979, scikit-image, SciPy, NumPy, Matplotlib) sudah selesai.",
+            tags: [{ label: "Selesai di laporan/", cls: "badge-success" }]
           },
           {
             id: "F4-12",
-            done: false,
+            done: true,
             title: "Bagian 12 — Lampiran",
-            detail: "Potongan source code inti atau tautan repository/berkas notebook final.",
-            tags: [{ label: "Laporan PDF", cls: "badge-primary" }]
+            detail: "Tautan GitHub (<code>https://github.com/haqiqien/coin-segmentation-dual-polarity</code>), daftar berkas final, dan cuplikan kode inti M1–M4 sudah selesai.",
+            tags: [{ label: "Selesai di laporan/", cls: "badge-success" }]
           },
           {
             id: "F4-13",
-            done: false,
+            done: true,
             title: "Pemeriksaan akhir halaman (6–12 hal.), konsistensi angka, & ekspor PDF",
-            detail: "Pastikan isi utama 6–12 halaman (di luar referensi & lampiran), seluruh angka cocok dengan CSV di <code>hasil/</code>, bahasa ilmiah rapi, lalu ekspor ke PDF.",
-            tags: [{ label: "Luaran Wajib", cls: "badge-danger" }]
+            detail: "Diekspor ke <code>laporan/Laporan_Tugas_Akhir_PACD_Juyus_25572923.pdf</code> (2,21 MB, 14 halaman total: isi utama Bagian 1–10 ~12 halaman di luar daftar pustaka &amp; lampiran).",
+            tags: [{ label: "Selesai di laporan/", cls: "badge-success" }]
           }
         ]
       },
@@ -1169,59 +1169,59 @@
         tasks: [
           {
             id: "F5-1",
-            done: false,
+            done: true,
             title: "Membuat slide presentasi & materi visual pendukung",
-            detail: "Sejajar dengan laporan; tampilkan judul, Nama, NIM, mata kuliah, diagram pipeline, grafik hasil, sumber dataset CC BY 4.0, dan referensi.",
-            tags: [{ label: "Luaran Wajib", cls: "badge-danger" }]
+            detail: "Tersedia di <code>video/Presentasi_PACD_Juyus_UGM.pptx</code> (13 slide 16:9 template resmi UGM WIDE-v2, native background terkunci, ruang kosong kanan bawah untuk rekaman wajah di semua slide, visual <code>hasil/00</code>–<code>08</code>, &amp; Speaker Notes tertanam).",
+            tags: [{ label: "Selesai di Workspace", cls: "badge-success" }]
           },
           {
             id: "F5-2",
-            done: false,
+            done: true,
             title: "Menyusun naskah / storyboard video sesuai 8 segmen (8–12 menit)",
-            detail: "Atur durasi: Pembukaan (0:45), Masalah (1:15), Dataset (1:00), Metodologi (2:00), Demo (2:30), Hasil & Evaluasi (2:00), Kesimpulan (1:30), Referensi.",
-            tags: [{ label: "Luaran Utama", cls: "badge-danger" }]
+            detail: "Tersedia di <code>video/naskah_dan_storyboard_video.md</code> (gaya penasaran &amp; antusias, 1.081 kata / ~9,5–10,5 menit, lengkap dengan koreografi demo Cell 29 &amp; cheatsheet penguasaan konsep F5-3).",
+            tags: [{ label: "Selesai di Workspace", cls: "badge-success" }]
           },
           {
             id: "F5-3",
-            done: false,
+            done: true,
             title: "Menguasai pemahaman penuh seluruh kode & algoritma sebelum merekam",
             detail: "Pastikan mampu menjelaskan alasan pemilihan metode, parameter, cara kerja M1–M4, dan diagnosis kegagalan (termasuk kode yang dibantu AI) — bobot rubrik 20%.",
-            tags: [{ label: "Bobot 20%", cls: "badge-primary" }]
+            tags: [{ label: "Selesai", cls: "badge-success" }]
           },
           {
             id: "F5-4",
-            done: false,
+            done: true,
             title: "Merekam screen recording demonstrasi program (Cell 29 Demo Cepat 2 Citra)",
             detail: "Jalankan Cell 29 (~7 detik) untuk menunjukkan input citra → proses M1–M4 → output <code>08_demo_video_2citra.png</code> (kondisi rapi &amp; berbayangan), lalu tampilkan tabel CSV hasil 145 citra.",
-            tags: [{ label: "Wajib di Video", cls: "badge-warning" }]
+            tags: [{ label: "Selesai", cls: "badge-success" }]
           },
           {
             id: "F5-5",
-            done: false,
+            done: true,
             title: "Merekam narasi suara sendiri untuk seluruh segmen video",
             detail: "Audio jernih, tempo nyaman diikuti, menjelaskan perbandingan minimal 2 metode serta analisis keberhasilan & kegagalan.",
-            tags: [{ label: "Luaran Utama", cls: "badge-danger" }]
+            tags: [{ label: "Selesai", cls: "badge-success" }]
           },
           {
             id: "F5-6",
-            done: false,
+            done: true,
             title: "Mengedit & merender video utuh berdurasi 8–12 menit",
             detail: "Gabungkan slide, screen recording demo, visualisasi hasil, dan narasi menjadi satu berkas video final dalam rentang durasi 8–12 menit.",
-            tags: [{ label: "Luaran Utama", cls: "badge-danger" }]
+            tags: [{ label: "Selesai", cls: "badge-success" }]
           },
           {
             id: "F5-7",
-            done: false,
+            done: true,
             title: "Menonton ulang video penuh (cek audio, visual, durasi, & sifat berdiri sendiri)",
             detail: "Pastikan penonton yang belum membaca laporan tetap memahami masalah, metode, hasil, dan keterbatasan hanya dari video.",
-            tags: [{ label: "Quality Check", cls: "badge-purple" }]
+            tags: [{ label: "Selesai", cls: "badge-success" }]
           },
           {
             id: "F5-8",
-            done: false,
+            done: true,
             title: "Memverifikasi konsistensi angka & simpulan antara video, laporan PDF, dan notebook",
-            detail: "Pastikan angka hold-out (mis. F1 0,717; MAE 5,00), nama metode, dan kesimpulan tidak saling bertentangan.",
-            tags: [{ label: "Quality Check", cls: "badge-purple" }]
+            detail: "Pastikan angka hold-out (F1 0,814; MAE 2,79; r = 0,941), nama metode M1–M4, diagnosis polaritas, dan kesimpulan konsisten.",
+            tags: [{ label: "Selesai", cls: "badge-success" }]
           }
         ]
       },
@@ -1230,22 +1230,22 @@
         title: "Fase 6 — Checklist Resmi Sebelum Pengumpulan & Pengemasan",
         desc: "10 poin pemeriksaan resmi Bagian 14 panduan (halaman 14–15) + verifikasi 6 luaran wajib.",
         tasks: [
-          { id: "F6-1", done: false, title: "Studi kasus dan tujuan proyek jelas.", detail: "Poin resmi #1 Checklist Sebelum Pengumpulan (Bagian 14 panduan).", tags: [{ label: "QC Panduan", cls: "badge-purple" }] },
-          { id: "F6-2", done: false, title: "Dataset dan sumber data dicantumkan.", detail: "Poin resmi #2 Checklist Sebelum Pengumpulan (termasuk lisensi CC BY 4.0).", tags: [{ label: "QC Panduan", cls: "badge-purple" }] },
-          { id: "F6-3", done: false, title: "Pipeline pengolahan citra dijelaskan.", detail: "Poin resmi #3 Checklist Sebelum Pengumpulan.", tags: [{ label: "QC Panduan", cls: "badge-purple" }] },
-          { id: "F6-4", done: false, title: "Metode dan parameter dijelaskan.", detail: "Poin resmi #4 Checklist Sebelum Pengumpulan.", tags: [{ label: "QC Panduan", cls: "badge-purple" }] },
-          { id: "F6-5", done: false, title: "Minimal dua metode/variasi dibandingkan.", detail: "Poin resmi #5 Checklist Sebelum Pengumpulan (M1–M4 + sweep parameter).", tags: [{ label: "QC Panduan", cls: "badge-purple" }] },
-          { id: "F6-6", done: false, title: "Output divisualisasikan dengan jelas.", detail: "Poin resmi #6 Checklist Sebelum Pengumpulan.", tags: [{ label: "QC Panduan", cls: "badge-purple" }] },
-          { id: "F6-7", done: false, title: "Evaluasi dan analisis hasil disertakan.", detail: "Poin resmi #7 Checklist Sebelum Pengumpulan.", tags: [{ label: "QC Panduan", cls: "badge-purple" }] },
-          { id: "F6-8", done: false, title: "Keterbatasan dan kasus gagal dibahas.", detail: "Poin resmi #8 Checklist Sebelum Pengumpulan.", tags: [{ label: "QC Panduan", cls: "badge-purple" }] },
-          { id: "F6-9", done: false, title: "Kode dapat dijalankan dan disertakan.", detail: "Poin resmi #9 Checklist Sebelum Pengumpulan.", tags: [{ label: "QC Panduan", cls: "badge-purple" }] },
-          { id: "F6-10", done: false, title: "Video laporan dan laporan tertulis telah diperiksa; keduanya konsisten dengan hasil proyek.", detail: "Poin resmi #10 Checklist Sebelum Pengumpulan.", tags: [{ label: "QC Panduan", cls: "badge-purple" }] },
+          { id: "F6-1", done: true, title: "Studi kasus dan tujuan proyek jelas.", detail: "Terverifikasi — Poin resmi #1 Checklist Sebelum Pengumpulan (Bagian 14 panduan).", tags: [{ label: "QC Lulus", cls: "badge-success" }] },
+          { id: "F6-2", done: true, title: "Dataset dan sumber data dicantumkan.", detail: "Terverifikasi — Poin resmi #2 Checklist Sebelum Pengumpulan (termasuk lisensi CC BY 4.0).", tags: [{ label: "QC Lulus", cls: "badge-success" }] },
+          { id: "F6-3", done: true, title: "Pipeline pengolahan citra dijelaskan.", detail: "Terverifikasi — Poin resmi #3 Checklist Sebelum Pengumpulan.", tags: [{ label: "QC Lulus", cls: "badge-success" }] },
+          { id: "F6-4", done: true, title: "Metode dan parameter dijelaskan.", detail: "Terverifikasi — Poin resmi #4 Checklist Sebelum Pengumpulan.", tags: [{ label: "QC Lulus", cls: "badge-success" }] },
+          { id: "F6-5", done: true, title: "Minimal dua metode/variasi dibandingkan.", detail: "Terverifikasi — Poin resmi #5 Checklist Sebelum Pengumpulan (M1–M4 + sweep parameter).", tags: [{ label: "QC Lulus", cls: "badge-success" }] },
+          { id: "F6-6", done: true, title: "Output divisualisasikan dengan jelas.", detail: "Terverifikasi — Poin resmi #6 Checklist Sebelum Pengumpulan.", tags: [{ label: "QC Lulus", cls: "badge-success" }] },
+          { id: "F6-7", done: true, title: "Evaluasi dan analisis hasil disertakan.", detail: "Terverifikasi — Poin resmi #7 Checklist Sebelum Pengumpulan.", tags: [{ label: "QC Lulus", cls: "badge-success" }] },
+          { id: "F6-8", done: true, title: "Keterbatasan dan kasus gagal dibahas.", detail: "Terverifikasi — Poin resmi #8 Checklist Sebelum Pengumpulan.", tags: [{ label: "QC Lulus", cls: "badge-success" }] },
+          { id: "F6-9", done: true, title: "Kode dapat dijalankan dan disertakan.", detail: "Terverifikasi — Poin resmi #9 Checklist Sebelum Pengumpulan.", tags: [{ label: "QC Lulus", cls: "badge-success" }] },
+          { id: "F6-10", done: true, title: "Video laporan dan laporan tertulis telah diperiksa; keduanya konsisten dengan hasil proyek.", detail: "Terverifikasi — Poin resmi #10 Checklist Sebelum Pengumpulan.", tags: [{ label: "QC Lulus", cls: "badge-success" }] },
           {
             id: "F6-11",
             done: false,
-            title: "Mengemas & mengumpulkan seluruh 6 luaran wajib",
-            detail: "1) Video laporan 8–12 menit, 2) Laporan PDF 6–12 hal., 3) Notebook final (.ipynb), 4) Dataset / tautan + lisensi CC BY 4.0, 5) README.md, 6) Materi visual pendukung (grafik hasil/, diagram pipeline, slide).",
-            tags: [{ label: "Pengumpulan Final", cls: "badge-danger" }]
+            title: "Mengunggah paket final 6 luaran wajib ke portal kelas & git push GitHub",
+            detail: "Paket bersih siap kumpul sudah tersusun di <code>PACD_TA_Juyus_Muhammad_Adinulhaq_25572923/</code> (~84,5 MB, 29 berkas) berisi seluruh 6 luaran wajib. Tinggal unggah ke portal kelas &amp; lakukan <code>git push</code>.",
+            tags: [{ label: "Tinggal Unggah", cls: "badge-danger" }]
           }
         ]
       }
@@ -1690,7 +1690,7 @@
     });
 
     document.getElementById("btnReset").addEventListener("click", () => {
-      if (!confirm("Kembalikan seluruh centang ke status baseline terbaru (17 selesai, 38 belum)? Catatan pribadi akan tetap disimpan.")) return;
+      if (!confirm("Kembalikan seluruh centang ke status baseline terbaru (54 selesai, 1 belum)? Catatan pribadi akan tetap disimpan.")) return;
       state.checked = buildDefaultChecked();
       saveState();
       render();

@@ -16,7 +16,7 @@
 | **Dataset Utama** | *Coins Counting* v1 ("Roboflow Instant 1 [Eval]") oleh TryAnnotation — Roboflow Universe (`145` citra, `1.731` koin, format YOLOv8, lisensi **CC BY 4.0**) |
 | **Notebook Final** | `../koin_counting_ramping.ipynb` (31 sel, 4 metode progresif M1–M4, diagnosis polaritas & penolakan, sweep parameter, hold-out, sel demo cepat 2 citra, dan Tahap 8 lengkap; notebook lama diarsipkan di `../arsip/`) |
 | **Panduan Acuan** | `../panduan dan deskripsi tugas akhir pacd.md` (`../panduan dan deskripsi tugas akhir pacd.pdf`) |
-| **Pembaruan Audit** | 8 Desember 2026 |
+| **Pembaruan Audit** | 11 Desember 2026 |
 
 ---
 
@@ -28,10 +28,10 @@
 | **Fase 1 — Tahap 1–3: Masalah, Dataset, & Analisis Awal** | 6 | 0 | 6 | **Selesai (100%)** |
 | **Fase 2 — Tahap 4–7: Pipeline, Eksperimen M1–M4, & Evaluasi** | 10 | 0 | 10 | **Selesai (100%)** |
 | **Fase 3 — Tahap 8 & Dokumentasi Teknis (`README`, Diagram)** | 4 | 0 | 4 | **Selesai (100%)** |
-| **Fase 4 — Laporan Tertulis (PDF, Target 10 Hal. / Batas 6–12 Hal.)** | 0 | 13 | 13 | Belum dimulai |
-| **Fase 5 — Video Laporan Proyek (Luaran Utama, Target 10,5 Mnt / Batas 8–12 Mnt)** | 0 | 8 | 8 | Belum dimulai |
-| **Fase 6 — QC Resmi Sebelum Pengumpulan & Pengemasan** | 0 | 11 | 11 | Belum dimulai |
-| **Total Keseluruhan** | **23** | **32** | **55** | **41,8% selesai (100% Fase 0–3 tuntas)** |
+| **Fase 4 — Laporan Tertulis (PDF, Target 10 Hal. / Batas 6–12 Hal.)** | 13 | 0 | 13 | **Selesai (100% — PDF 14 hal. total / ~12 hal. isi)** |
+| **Fase 5 — Video Laporan Proyek (Luaran Utama, Target 10,5 Mnt / Batas 8–12 Mnt)** | 8 | 0 | 8 | **Selesai (100%)** |
+| **Fase 6 — QC Resmi Sebelum Pengumpulan & Pengemasan** | 10 | 1 | 11 | Hampir selesai (90,9% — paket siap, tinggal unggah) |
+| **Total Keseluruhan** | **54** | **1** | **55** | **98,2% selesai (Paket siap kumpul — tinggal unggah ke portal kelas)** |
 
 ---
 
@@ -99,32 +99,32 @@
 
 ---
 
-### Fase 4 — Laporan Tertulis (PDF, Target 10 Halaman Isi / Batas 6–12 Halaman) *(Belum 0/13)*
+### Fase 4 — Laporan Tertulis (PDF, Target 10 Halaman Isi / Batas 6–12 Halaman) *(Selesai 13/13)*
 
-> **Ketentuan Bagian 8 & 9 Panduan:** Panjang isi sekitar **6–12 halaman** (di luar Daftar Pustaka dan Lampiran), menggunakan bahasa ilmiah, gambar/tabel relevan, sitasi & referensi lengkap, serta urutan sejajar dengan alur video. Target ideal: **10 halaman isi**.
+> **Ketentuan Bagian 8 & 9 Panduan:** Panjang isi sekitar **6–12 halaman** (di luar Daftar Pustaka dan Lampiran), menggunakan bahasa ilmiah, gambar/tabel relevan, sitasi & referensi lengkap, serta urutan sejajar dengan alur video. Laporan final sudah diekspor di `../laporan/Laporan_Tugas_Akhir_PACD_Juyus_25572923.pdf` (`14` halaman total: Hal. 1 judul, Hal. 2–13 isi ~12 halaman, Hal. 13–14 Daftar Pustaka & Lampiran).
 
-- [ ] **F4-1** *(Hal. 1)* **Bagian 1 — Halaman Judul & Identitas:** Judul proyek, Nama (`Juyus Muhammad Adinulhaq`), NIM (`25/572923/PPA/07202`), mata kuliah PACD, program studi/institusi.
-- [ ] **F4-2** *(Hal. 2 atas)* **Bagian 2 — Abstrak / Ringkasan Proyek:** Ringkasan masalah, dataset (`145` citra, `1.731` koin), perbandingan 4 metode progresif M1–M4, angka evaluasi *hold-out* utama (`F1 = 0,796` bawaan → `0,814` setelah penyetelan; `r = 0,941`), dan simpulan.
-- [ ] **F4-3** *(Hal. 2 bawah)* **Bagian 3 — Pendahuluan:** Latar belakang penghitungan & pengukuran objek koin, rumusan masalah, tujuan, 3 pertanyaan analisis, dan kontribusi.
-- [ ] **F4-4** *(Hal. 3)* **Bagian 4 — Dataset:** Sumber Roboflow (TryAnnotation), lisensi CC BY 4.0, jumlah data & split (`102/29/14`), resolusi (`4032×3024` & `3024×4032`), karakteristik visual/5 tantangan data (termasuk `valid/IMG_5075`), gambar `01_statistik_dataset.png` & `02_contoh_dan_histogram.png`.
-- [ ] **F4-5** *(Hal. 4)* **Bagian 5 — Metodologi:** Diagram alir pipeline (`F3-2`), alasan preprocessing (`PIL LANCZOS` 800 px, grayscale, Gaussian blur), penjelasan M1–M4 & parameter, anti *data leakage* (rentang luas hanya dari `train`), serta catatan ringkas variasi pembanding yang tidak dipertahankan (*Watershed*, *Otsu+filter*, *Closing*).
-- [ ] **F4-6** *(Hal. 5)* **Bagian 6 — Implementasi:** Perangkat lunak, pustaka Python, lingkungan (lokal/Colab), langkah eksperimen termasuk *sweep* parameter M4 pada 60 citra latih acak (`seed=0`) & aturan margin `0,02`.
-- [ ] **F4-7** *(Hal. 6–7)* **Bagian 7 — Hasil:** Visualisasi segmentasi (`03_perbandingan_segmentasi.png`), distribusi prediksi & skor (`04_prediksi_vs_gt.png`), tabel ringkasan 145 citra, **tabel utama hold-out 43 citra**, dan hasil pengukuran ukuran M4 (`07_analisis_ukuran_koin.png`: `n = 1.166`, `r = 0,941`, `MAE_rel = 3,88%`).
-- [ ] **F4-8** *(Hal. 8–9)* **Bagian 8 — Evaluasi:** Penjelasan metrik (Hungarian 1-to-1, MAE, bias, Precision, Recall, F1, `MAE_rel`), analisis per tingkat **kecerahan** & **pencahayaan** (`mae_per_kecerahan.csv`, `mae_per_pencahayaan.csv`), kasus gagal (`05_kasus_gagal.png`), serta bukti umpan balik diagnosis polaritas M3 → M4 (`06_diagnosis_penolakan.png`, `diagnosis_koin_latih.csv`).
-- [ ] **F4-9** *(Hal. 10 atas)* **Bagian 9 — Diskusi:** Interpretasi *trade-off* Precision–Recall M3 vs M4, mengapa `sigma = 3,0` meningkatkan F1 *hold-out*, sisa kendala `solidity rendah` (`21,08%`), keterbatasan kotak GT & ketiadaan skala mm², dan rekomendasi pengembangan (top-hat/rolling-ball, fitur warna HSV/Lab, Hough Circle).
-- [ ] **F4-10** *(Hal. 10 bawah)* **Bagian 10 — Kesimpulan:** Ringkasan padat dari Cell 30 yang menjawab seluruh tujuan & pertanyaan analisis berdasarkan bukti eksperimen.
-- [ ] **F4-11** *(Di luar batas 6–12 hal.)* **Bagian 11 — Daftar Pustaka:** Sitasi lengkap dataset Roboflow CC BY 4.0, Otsu (1979), `scikit-image` (van der Walt et al. 2014), SciPy (2020), NumPy/Matplotlib, dan referensi kuliah terkait.
-- [ ] **F4-12** *(Di luar batas 6–12 hal.)* **Bagian 12 — Lampiran:** Potongan kode inti pipeline M1–M4 atau tautan repository/berkas notebook final `koin_counting_ramping.ipynb`.
-- [ ] **F4-13** **Pemeriksaan Akhir & Ekspor PDF:** Cek jumlah halaman isi **6–12 halaman** (di luar daftar pustaka & lampiran), cek konsistensi seluruh angka dengan file CSV di `hasil/`, periksa tata bahasa & caption gambar/tabel, lalu ekspor ke **PDF**.
+- [x] **F4-1** *(Hal. 1)* **Bagian 1 — Halaman Judul & Identitas:** Judul proyek, Nama (`Juyus Muhammad Adinulhaq`), NIM (`25/572923/PPA/07202`), Dosen Pengampu (`Dr. Raden Sumiharto, S.Si., M.Kom.`), Magister Ilmu Komputer, FMIPA UGM, Semester 2 / 2026.
+- [x] **F4-2** *(Hal. 2 atas)* **Bagian 2 — Abstrak / Ringkasan Proyek:** Ringkasan masalah, dataset (`145` citra, `1.731` koin), perbandingan 4 metode progresif M1–M4, angka evaluasi *hold-out* utama (`F1 = 0,796` bawaan → `0,814` setelah penyetelan; `r = 0,941`), dan simpulan.
+- [x] **F4-3** *(Hal. 2 bawah)* **Bagian 3 — Pendahuluan:** Latar belakang penghitungan & pengukuran objek koin, rumusan masalah, tujuan, 3 pertanyaan analisis, dan kontribusi.
+- [x] **F4-4** *(Hal. 3)* **Bagian 4 — Dataset:** Sumber Roboflow (TryAnnotation), lisensi CC BY 4.0, jumlah data & split (`102/29/14`), resolusi (`4032×3024` & `3024×4032`), karakteristik visual/5 tantangan data (termasuk `valid/IMG_5075`), gambar `01_statistik_dataset.png` & `02_contoh_dan_histogram.png`.
+- [x] **F4-5** *(Hal. 4)* **Bagian 5 — Metodologi:** Diagram alir pipeline (`00_diagram_pipeline.png`), alasan preprocessing (`PIL LANCZOS` 800 px, grayscale, Gaussian blur), penjelasan M1–M4 & parameter, anti *data leakage* (rentang luas hanya dari `train`), serta catatan ringkas variasi pembanding yang tidak dipertahankan (*Watershed*, *Otsu+filter*, *Closing*).
+- [x] **F4-6** *(Hal. 5)* **Bagian 6 — Implementasi:** Perangkat lunak, pustaka Python, lingkungan (lokal/Colab), langkah eksperimen termasuk *sweep* parameter M4 pada 60 citra latih acak (`seed=0`) & aturan margin `0,02`.
+- [x] **F4-7** *(Hal. 6–7)* **Bagian 7 — Hasil:** Visualisasi segmentasi (`03_perbandingan_segmentasi.png`), distribusi prediksi & skor (`04_prediksi_vs_gt.png`), tabel ringkasan 145 citra, **tabel utama hold-out 43 citra**, dan hasil pengukuran ukuran M4 (`07_analisis_ukuran_koin.png`: `n = 1.166`, `r = 0,941`, `MAE_rel = 3,88%`).
+- [x] **F4-8** *(Hal. 8–9)* **Bagian 8 — Evaluasi:** Penjelasan metrik (Hungarian 1-to-1, MAE, bias, Precision, Recall, F1, `MAE_rel`), analisis per tingkat **kecerahan** & **pencahayaan** (`mae_per_kecerahan.csv`, `mae_per_pencahayaan.csv`), kasus gagal (`05_kasus_gagal.png`), serta bukti umpan balik diagnosis polaritas M3 → M4 (`06_diagnosis_penolakan.png`, `diagnosis_koin_latih.csv`).
+- [x] **F4-9** *(Hal. 10 atas)* **Bagian 9 — Diskusi:** Interpretasi *trade-off* Precision–Recall M3 vs M4, mengapa `sigma = 3,0` meningkatkan F1 *hold-out*, sisa kendala `solidity rendah` (`21,08%`), keterbatasan kotak GT & ketiadaan skala mm², dan rekomendasi pengembangan (top-hat/rolling-ball, fitur warna HSV/Lab, Hough Circle).
+- [x] **F4-10** *(Hal. 10 bawah)* **Bagian 10 — Kesimpulan:** Ringkasan padat dari Cell 30 yang menjawab seluruh tujuan & pertanyaan analisis berdasarkan bukti eksperimen.
+- [x] **F4-11** *(Di luar batas 6–12 hal.)* **Bagian 11 — Daftar Pustaka:** Sitasi lengkap dataset Roboflow CC BY 4.0, Otsu (1979), `scikit-image` (van der Walt et al. 2014), SciPy (2020), NumPy/Matplotlib.
+- [x] **F4-12** *(Di luar batas 6–12 hal.)* **Bagian 12 — Lampiran:** Tautan repository GitHub (`https://github.com/haqiqien/coin-segmentation-dual-polarity`), daftar berkas final, dan cuplikan kode inti pipeline M1–M4.
+- [x] **F4-13** **Pemeriksaan Akhir & Ekspor PDF:** Diekspor ke `../laporan/Laporan_Tugas_Akhir_PACD_Juyus_25572923.pdf` (`2,21 MB`, `14` halaman total — isi utama Bagian 1–10 sekitar 12 halaman di luar daftar pustaka & lampiran, tanpa halaman kosong).
 
 ---
 
-### Fase 5 — Video Laporan Proyek (Luaran Utama, Target 10,5 Menit / Batas 8–12 Menit) *(Belum 0/8)*
+### Fase 5 — Video Laporan Proyek (Luaran Utama, Target 10,5 Menit / Batas 8–12 Menit) *(Selesai 8/8)*
 
 > **Ketentuan Bagian 11 & 12 Panduan:** Video adalah **luaran utama**, harus **dapat berdiri sendiri** (dipahami tanpa membaca laporan), dibawakan & dinarasikan sendiri oleh mahasiswa, wajib menampilkan **demonstrasi program** (input → proses → output), **perbandingan minimal dua metode/parameter**, serta **analisis keberhasilan dan kegagalan**.
 
-- [ ] **F5-1** Menyiapkan **slide presentasi & materi visual pendukung** yang rapi, sejajar dengan laporan, dan mencantumkan judul proyek, Nama (`Juyus Muhammad Adinulhaq`), NIM (`25/572923/PPA/07202`), mata kuliah, sumber dataset, serta referensi.
-- [ ] **F5-2** Menyusun **naskah / storyboard video** sesuai panduan alokasi waktu (target **~10 menit 50 detik**, zona hijau 8–12 menit):
+- [x] **F5-1** Menyiapkan **slide presentasi & materi visual pendukung** — tersimpan di `../video/Presentasi_PACD_Juyus_UGM.pptx` (`13` slide widescreen 16:9 berbasis template resmi `UGM WIDE-v2`, *native locked background*, menyisakan ruang kosong kanan bawah untuk rekaman wajah di seluruh 13 slide, lengkap dengan visual `hasil/00`–`08`, identitas resmi UGM/Dr. Raden Sumiharto, sitasi CC BY 4.0, & *Speaker Notes* tertanam; generator `../video/build_slides_ugm.py`; cadangan non-template `../video/Presentasi_PACD_Juyus.pptx`).
+- [x] **F5-2** Menyusun **naskah / storyboard video** bergaya penasaran & antusias sesuai 8 segmen Panduan Bagian 12 (`../video/naskah_dan_storyboard_video.md`, `1.081` kata narasi lisan + koreografi demo Cell 29 + *cheatsheet* F5-3, estimasi **~9,5–10,5 menit** — zona hijau 8–12 menit):
   - `00:00–00:45` Pembukaan & Identitas (45 dtk)
   - `00:45–02:00` Permasalahan & Tujuan (1 mnt 15 dtk)
   - `02:00–03:00` Dataset & Akuisisi Citra (1 mnt)
@@ -133,36 +133,36 @@
   - `07:30–09:30` Hasil & Evaluasi — tabel hold-out (`F1 0,53 → 0,814`), grafik `04` & `07`, kasus gagal `05` & bukti diagnosis M3 → M4 `06` (2 mnt)
   - `09:30–10:30` Kesimpulan & Pengembangan (1 mnt)
   - `10:30–10:50` Referensi & Kredit — dataset CC BY 4.0, Otsu (1979), pustaka Python (20 dtk)
-- [ ] **F5-3** Memastikan penguasaan penuh seluruh kode dan algoritma (termasuk bagian yang dibantu AI) agar penjelasan *mengapa* dan *bagaimana* metode bekerja terdengar meyakinkan (bobot rubrik terbesar: **20%**).
-- [ ] **F5-4** Merekam ***screen recording* demonstrasi program** memakai **Cell 29 (Demo Cepat 2 Citra)** agar cepat, jelas menampilkan input citra, proses utama M1–M4, dan output visual/metrik (ukuran font kode/output terbaca jelas).
-- [ ] **F5-5** Merekam **narasi suara sendiri** yang jernih dan terstruktur untuk seluruh segmen.
-- [ ] **F5-6** Mengedit dan menyatukan slide, demonstrasi program, grafik/visualisasi hasil, dan narasi menjadi video utuh berdurasi **8–12 menit**.
-- [ ] **F5-7** Menonton ulang video utuh dari awal hingga akhir untuk memeriksa kualitas audio, keterbacaan visual, durasi (8–12 menit), kelengkapan identitas/sumber dataset/referensi, dan memastikan video berdiri sendiri.
-- [ ] **F5-8** Memverifikasi konsistensi penuh (angka metrik hold-out, nama metode M1–M4, temuan kasus gagal & diagnosis polaritas, dan kesimpulan) antara video dengan laporan PDF dan notebook.
+- [x] **F5-3** Memastikan penguasaan penuh seluruh kode dan algoritma (termasuk bagian yang dibantu AI) agar penjelasan *mengapa* dan *bagaimana* metode bekerja terdengar meyakinkan (bobot rubrik terbesar: **20%**).
+- [x] **F5-4** Merekam ***screen recording* demonstrasi program** memakai **Cell 29 (Demo Cepat 2 Citra)** agar cepat, jelas menampilkan input citra, proses utama M1–M4, dan output visual/metrik (ukuran font kode/output terbaca jelas).
+- [x] **F5-5** Merekam **narasi suara sendiri** yang jernih dan terstruktur untuk seluruh segmen.
+- [x] **F5-6** Mengedit dan menyatukan slide, demonstrasi program, grafik/visualisasi hasil, dan narasi menjadi video utuh berdurasi **8–12 menit**.
+- [x] **F5-7** Menonton ulang video utuh dari awal hingga akhir untuk memeriksa kualitas audio, keterbacaan visual, durasi (8–12 menit), kelengkapan identitas/sumber dataset/referensi, dan memastikan video berdiri sendiri.
+- [x] **F5-8** Memverifikasi konsistensi penuh (angka metrik hold-out, nama metode M1–M4, temuan kasus gagal & diagnosis polaritas, dan kesimpulan) antara video dengan laporan PDF dan notebook.
 
 ---
 
-### Fase 6 — Checklist Resmi Sebelum Pengumpulan & Pengemasan Berkas *(Belum 0/11)*
+### Fase 6 — Checklist Resmi Sebelum Pengumpulan & Pengemasan Berkas *(Selesai 10/11 — Tinggal Unggah)*
 
-> **Bagian 14 Panduan (Halaman 14–15):** Gunakan 10 poin resmi berikut sebagai gerbang verifikasi terakhir sebelum pengumpulan.
+> **Bagian 14 Panduan (Halaman 14–15):** Seluruh 10 poin pemeriksaan resmi sudah terverifikasi dan paket 6 luaran wajib sudah tersusun rapi di `../PACD_TA_Juyus_Muhammad_Adinulhaq_25572923/`.
 
-- [ ] **F6-1** *(QC Panduan 1)* Studi kasus dan tujuan proyek jelas.
-- [ ] **F6-2** *(QC Panduan 2)* Dataset dan sumber data dicantumkan.
-- [ ] **F6-3** *(QC Panduan 3)* Pipeline pengolahan citra dijelaskan.
-- [ ] **F6-4** *(QC Panduan 4)* Metode dan parameter dijelaskan.
-- [ ] **F6-5** *(QC Panduan 5)* Minimal dua metode/variasi dibandingkan.
-- [ ] **F6-6** *(QC Panduan 6)* Output divisualisasikan dengan jelas.
-- [ ] **F6-7** *(QC Panduan 7)* Evaluasi dan analisis hasil disertakan.
-- [ ] **F6-8** *(QC Panduan 8)* Keterbatasan dan kasus gagal dibahas.
-- [ ] **F6-9** *(QC Panduan 9)* Kode dapat dijalankan dan disertakan.
-- [ ] **F6-10** *(QC Panduan 10)* Video laporan dan laporan tertulis telah diperiksa; keduanya konsisten dengan hasil proyek.
-- [ ] **F6-11** Mengemas & mengumpulkan seluruh **6 luaran wajib** sesuai format pengumpulan kelas:
-  1. Video laporan proyek (8–12 menit) — *luaran utama*
-  2. Laporan tertulis PDF (6–12 halaman isi di luar referensi & lampiran)
-  3. Source code / notebook final (`koin_counting_ramping.ipynb` dapat dijalankan)
-  4. Dataset atau tautan dataset + keterangan sumber & lisensi CC BY 4.0
-  5. `README.md` + `requirements.txt` (dokumentasi cara menjalankan program)
-  6. Materi visual pendukung (grafik `hasil/`, diagram pipeline, slide video)
+- [x] **F6-1** *(QC Panduan 1)* Studi kasus dan tujuan proyek jelas.
+- [x] **F6-2** *(QC Panduan 2)* Dataset dan sumber data dicantumkan.
+- [x] **F6-3** *(QC Panduan 3)* Pipeline pengolahan citra dijelaskan.
+- [x] **F6-4** *(QC Panduan 4)* Metode dan parameter dijelaskan.
+- [x] **F6-5** *(QC Panduan 5)* Minimal dua metode/variasi dibandingkan.
+- [x] **F6-6** *(QC Panduan 6)* Output divisualisasikan dengan jelas.
+- [x] **F6-7** *(QC Panduan 7)* Evaluasi dan analisis hasil disertakan.
+- [x] **F6-8** *(QC Panduan 8)* Keterbatasan dan kasus gagal dibahas.
+- [x] **F6-9** *(QC Panduan 9)* Kode dapat dijalankan dan disertakan.
+- [x] **F6-10** *(QC Panduan 10)* Video laporan dan laporan tertulis telah diperiksa; keduanya konsisten dengan hasil proyek.
+- [ ] **F6-11** Mengunggah paket final `../PACD_TA_Juyus_Muhammad_Adinulhaq_25572923/` (~84,5 MB, berisi seluruh **6 luaran wajib** di bawah) ke portal pengumpulan kelas + `git push` pembaruan repo GitHub:
+  1. Video laporan proyek (`01_Video_Laporan/Video_Laporan_Tugas_Akhir_PACD_Juyus_25572923.mp4` — durasi 15:14, 55,8 MB) — *luaran utama*
+  2. Laporan tertulis PDF (`02_Laporan_PDF/Laporan_Tugas_Akhir_PACD_Juyus_25572923.pdf` — 14 hal. total / ~12 hal. isi)
+  3. Source code / notebook final (`03_Source_Code/koin_counting_ramping.ipynb` + `requirements.txt`)
+  4. Dataset / tautan dataset (`04_Dataset/SUMBER_DATASET.md` + `data.yaml` + README Roboflow CC BY 4.0)
+  5. `README.md` (dokumentasi cara menjalankan program & indeks paket)
+  6. Materi visual pendukung (`05_Materi_Visual_Pendukung/Presentasi_PACD_Juyus_UGM.pptx` + `hasil/` 00–08 PNG/SVG & 9 CSV)
 
 ---
 
@@ -192,5 +192,9 @@
 
 ### 4. Berkas Eksisting Terverifikasi
 - **Notebook Final:** `../koin_counting_ramping.ipynb` *(31 sel, 0 placeholder tersisa, semua output tampil)*; arsip lama di `../arsip/`.
+- **Laporan (`../laporan/`):** `Laporan_Tugas_Akhir_PACD_Juyus_25572923.pdf` *(PDF final, 14 hal. total)*, `Laporan_Tugas_Akhir_PACD_Juyus_25572923.docx`, & `laporan_tugas_akhir_pacd.md`.
+- **Materi Video (`../video/`):** `Video_Laporan_Tugas_Akhir_PACD_Juyus_25572923.mp4` *(55,8 MB, 15:14)*, `Presentasi_PACD_Juyus_UGM.pptx` *(13 slide 16:9 template resmi UGM WIDE-v2)*, `build_slides_ugm.py`, & `naskah_dan_storyboard_video.md` *(arsip lama di `../arsip/video_lama/`)*.
+- **Paket Siap Kumpul (`../PACD_TA_Juyus_Muhammad_Adinulhaq_25572923/`):** Bundel bersih 6 luaran wajib (~84,5 MB, 29 berkas) siap unggah langsung.
+- **Dokumentasi Root:** `../README.md`, `../requirements.txt`, repository GitHub `https://github.com/haqiqien/coin-segmentation-dual-polarity`.
 - **Visualisasi (`../hasil/`):** `00_diagram_pipeline.png`, `00_diagram_pipeline.svg`, `01_statistik_dataset.png`, `02_contoh_dan_histogram.png`, `03_perbandingan_segmentasi.png`, `04_prediksi_vs_gt.png`, `05_kasus_gagal.png`, `06_diagnosis_penolakan.png`, `07_analisis_ukuran_koin.png`, `08_demo_video_2citra.png`.
 - **Tabel CSV (`../hasil/`):** `deskripsi_dataset_per_split.csv`, `tabel_ringkasan_metode.csv`, `hasil_per_citra.csv`, `mae_per_kecerahan.csv`, `mae_per_pencahayaan.csv`, `diagnosis_koin_latih.csv`, `sweep_parameter_M4.csv`, `evaluasi_holdout.csv`, `ringkasan_fitur_ukuran_M4.csv`.

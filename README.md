@@ -1,11 +1,13 @@
-# Coin Segmentation Dual-Polarity — Penghitungan dan Analisis Ukuran Koin pada Citra Digital
+# Coin Segmentation Dual-Polarity: Penghitungan dan Analisis Ukuran Koin pada Citra Digital
 
 Pipeline pengolahan citra digital klasik berbasis Python (`scikit-image`) untuk menghitung jumlah dan mengukur ukuran relatif koin pada foto nyata dengan latar bertekstur, gradien pencahayaan, dan bayangan. Proyek ini membandingkan empat metode segmentasi progresif (**M1 Otsu Global** → **M2 Adaptif Lokal** → **M3 Adaptif + Filter Bentuk** → **M4 Adaptif Dual-Polaritas + Filter Bentuk**) dengan evaluasi *hold-out* bebas kebocoran data (*data leakage*).
 
-- **Mata Kuliah:** Analisis dan Pengolahan Citra Digital (Project-Based Assignment — Kasus A)
+- **Mata Kuliah:** Analisis dan Pengolahan Citra Digital (Project-Based Assignment, Kasus A)
 - **Mahasiswa:** Juyus Muhammad Adinulhaq (`25/572923/PPA/07202`)
-- **Dataset:** *Coins Counting* v1 ("Roboflow Instant 1 [Eval]") — `145` citra, `1.731` koin, lisensi **CC BY 4.0**
+- **Dataset:** *Coins Counting* v1 ("Roboflow Instant 1 [Eval]"), `145` citra, `1.731` koin, lisensi **CC BY 4.0**
 - **Notebook Final:** [`koin_counting_ramping.ipynb`](./koin_counting_ramping.ipynb)
+- **Laporan PDF Final:** [`laporan/Laporan_Tugas_Akhir_PACD_Juyus_25572923.pdf`](./laporan/Laporan_Tugas_Akhir_PACD_Juyus_25572923.pdf)
+- **Materi Presentasi:** [`video/Presentasi_PACD_Juyus_UGM.pptx`](./video/Presentasi_PACD_Juyus_UGM.pptx) *(video laporan: `Video_Laporan_Tugas_Akhir_PACD_Juyus_25572923.mp4`)*
 
 ---
 
@@ -15,12 +17,12 @@ Pipeline pengolahan citra digital klasik berbasis Python (`scikit-image`) untuk 
 
 Setiap metode disusun secara progresif untuk menjawab kelemahan metode sebelumnya:
 
-1. **M1 — Otsu Global:** Baseline satu ambang global; sensitif terhadap bayangan dan pencahayaan tidak merata.
-2. **M2 — Threshold Adaptif Lokal:** Mengikuti variasi iluminasi lokal sehingga *recall* naik tajam, namun tekstur latar (karpet, serat kayu) ikut tersegmentasi menjadi puluhan objek palsu.
-3. **M3 — Adaptif Lokal + Filter Ukuran & Bentuk:** Menyaring kandidat berdasarkan rentang luas (diestimasi khusus dari split `train`), *solidity* `>= 0,85`, dan eksentrisitas `<= 0,90`. *Precision* melesat ke `97,7%`, tetapi diagnosis kegagalan membuktikan asumsi polaritas tunggal (`polaritas_terang()`) terbalik pada `63/145` citra berbayangan (`15` citra gagal total `pred = 0`).
-4. **M4 — Adaptif Dual-Polaritas + Filter Bentuk *(Umpan Balik Diagnosis M3)*:** Menjalankan segmentasi adaptif + filter bentuk pada kedua arah polaritas (koin lebih terang dan lebih gelap dari latar lokalnya), lalu menggabungkan kandidat tanpa duplikat (`overlap <= 0,30`, prioritas *solidity* tertinggi).
+1. **M1 (Otsu Global):** Baseline satu ambang global; sensitif terhadap bayangan dan pencahayaan tidak merata.
+2. **M2 (Threshold Adaptif Lokal):** Mengikuti variasi iluminasi lokal sehingga *recall* naik tajam, namun tekstur latar (karpet, serat kayu) ikut tersegmentasi menjadi puluhan objek palsu.
+3. **M3 (Adaptif Lokal + Filter Ukuran & Bentuk):** Menyaring kandidat berdasarkan rentang luas (diestimasi khusus dari split `train`), *solidity* `>= 0,85`, dan eksentrisitas `<= 0,90`. *Precision* melesat ke `97,7%`, tetapi diagnosis kegagalan membuktikan asumsi polaritas tunggal (`polaritas_terang()`) terbalik pada `63/145` citra berbayangan (`15` citra gagal total `pred = 0`).
+4. **M4 (Adaptif Dual-Polaritas + Filter Bentuk, Umpan Balik Diagnosis M3):** Menjalankan segmentasi adaptif + filter bentuk pada kedua arah polaritas (koin lebih terang dan lebih gelap dari latar lokalnya), lalu menggabungkan kandidat tanpa duplikat (`overlap <= 0,30`, prioritas *solidity* tertinggi).
 
-### Evaluasi Hold-out — 43 Citra (`valid + test`, [`hasil/evaluasi_holdout.csv`](./hasil/evaluasi_holdout.csv))
+### Evaluasi Hold-out: 43 Citra (`valid + test`, [`hasil/evaluasi_holdout.csv`](./hasil/evaluasi_holdout.csv))
 
 | Metode | n_citra | MAE | Bias | % Tepat | Precision | Recall | F1 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -45,7 +47,7 @@ Setiap metode disusun secara progresif untuk menjawab kelemahan metode sebelumny
 
 ```text
 coin-segmentation-dual-polarity/
-├── koin_counting_ramping.ipynb              # Notebook final (31 sel, 4 metode M1–M4 + demo cepat video)
+├── koin_counting_ramping.ipynb              # Notebook final (31 sel, 4 metode M1 s.d. M4 + demo cepat video)
 ├── hasil/                                   # Seluruh keluaran terverifikasi (diagram pipeline, 8 PNG & 9 CSV)
 │   ├── 00_diagram_pipeline.png              # Diagram alir pipeline (300 DPI)
 │   ├── 00_diagram_pipeline.svg              # Diagram alir pipeline (vektor)
@@ -60,6 +62,14 @@ coin-segmentation-dual-polarity/
 │   ├── evaluasi_holdout.csv
 │   ├── tabel_ringkasan_metode.csv
 │   └── ... (7 berkas CSV analisis lainnya)
+├── laporan/                                 # Laporan tertulis final (PDF, DOCX, Markdown)
+│   ├── Laporan_Tugas_Akhir_PACD_Juyus_25572923.pdf
+│   ├── Laporan_Tugas_Akhir_PACD_Juyus_25572923.docx
+│   └── laporan_tugas_akhir_pacd.md
+├── video/                                   # Slide presentasi, naskah, & video laporan (MP4 di-ignore GitHub)
+│   ├── Presentasi_PACD_Juyus_UGM.pptx
+│   ├── naskah_dan_storyboard_video.md
+│   └── build_slides_ugm.py
 ├── pacd-ta/                                 # Checklist & tracker progres interaktif
 │   ├── CHECKLIST_TUGAS_AKHIR.md
 │   └── tracker.html
@@ -70,7 +80,7 @@ coin-segmentation-dual-polarity/
 └── README.md
 ```
 
-*(Catatan: folder `data/` dan berkas ZIP dataset ~250 MB tidak diunggah ke GitHub karena melewati batas ukuran berkas; lihat bagian Dataset di bawah untuk cara mengunduh ulang.)*
+*(Catatan: folder `data/`, arsip ZIP dataset ~250 MB, video `.mp4`, dan folder bundel pengumpulan `PACD_TA_Juyus_Muhammad_Adinulhaq_25572923/` tidak diunggah ke GitHub karena ukuran berkas; lihat bagian Dataset di bawah untuk cara mengunduh ulang dataset.)*
 
 ---
 
@@ -105,6 +115,6 @@ Dataset publik yang digunakan tidak disertakan dalam repository ini dan dapat di
 > TryAnnotation. (2025). *Coins Counting Computer Vision Dataset* [Open Source Dataset, v1 "Roboflow Instant 1 [Eval]"]. Roboflow Universe. https://universe.roboflow.com/tryannotation-gakce/coins-counting-q775h/dataset/1 (diakses 27 November 2026). Lisensi: **CC BY 4.0**.
 
 ## Referensi Utama
-- Otsu, N. (1979). A Threshold Selection Method from Gray-Level Histograms. *IEEE Transactions on Systems, Man, and Cybernetics*, 9(1), 62–66.
+- Otsu, N. (1979). A Threshold Selection Method from Gray-Level Histograms. *IEEE Transactions on Systems, Man, and Cybernetics*, 9(1), hal. 62 s.d. 66.
 - van der Walt, S., et al. (2014). scikit-image: image processing in Python. *PeerJ*, 2, e453.
-- Virtanen, P., et al. (2020). SciPy 1.0: fundamental algorithms for scientific computing in Python. *Nature Methods*, 17, 261–272.
+- Virtanen, P., et al. (2020). SciPy 1.0: fundamental algorithms for scientific computing in Python. *Nature Methods*, 17, hal. 261 s.d. 272.

@@ -2,8 +2,13 @@
 *.zip
 data/
 
-# Arsip notebook versi lama (hanya 1 notebook final di root)
+# Arsip notebook & slide versi lama (hanya versi final di folder utama)
 arsip/
+
+# Template PPTX mentah, berkas video MP4 besar (>50 MB), & paket bundel pengumpulan lokal
+UGM WIDE-v2/
+*.mp4
+PACD_TA_Juyus_Muhammad_Adinulhaq_25572923/
 
 # Python & Jupyter
 __pycache__/
